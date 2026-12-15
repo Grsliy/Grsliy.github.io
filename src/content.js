@@ -270,7 +270,7 @@ export default {
     motionKey: 'gs-motion',
     wordmark: 'GUNTUR',
     homeAria: 'Guntur Sulistyo, home',
-    nav: [['portfolio', 'Work'], ['publications', 'Publications'], ['awards', 'Recognition'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']],
+    nav: [['portfolio', 'Work'], ['publications', 'Publications'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']],
     home: 'Home',
     letsTalk: 'Let’s talk',
     fallback: { mark: 'G.', text: 'Preview not available' },
@@ -286,7 +286,7 @@ export default {
       cta: 'See my work',
       location: 'YOGYAKARTA, INDONESIA',
       manifesto: ['Simulate it. Build it.', 'Measure it.'],
-      stats: { projects: ['SELECTED', 'PROJECTS'], roles: ['WORK & LAB', 'ROLES'], recognition: 'RECOGNITIONS' },
+      stats: { projects: ['SELECTED', 'PROJECTS'], roles: ['WORK & LAB', 'ROLES'], guidebooks: 'GUIDEBOOKS' },
       cv: 'DOWNLOAD CV',
       reel: ['VIEW THESIS PROJECT', 'GRID INVERTER'],
       scroll: 'SCROLL TO DISCOVER',
@@ -300,19 +300,6 @@ export default {
       title: 'PROJECTS',
       all: 'All', search: 'Search', placeholder: 'Keyword…', reset: 'Reset search',
       types: { set: 'IMAGE SET', diagram: 'DIAGRAM', image: 'PHOTO' }
-    },
-
-    awards: {
-      eyebrow: 'RECOGNITION',
-      title: ['THE WORK.', 'THE RECOGNITION.'],
-      label: 'RECOGNITIONS',
-      text: 'A registered copyright from a university research grant, and a place in the onsite round of a chip design hackathon.',
-      button: 'VIEW THE PROJECT',
-      listHead: ['SELECTED RECOGNITION', '2026'],
-      rows: [
-        { title: 'Registered copyright', event: 'FMU-Based Current Control System for a Three-Phase Inverter. Co-creator, record 001478933.', year: '2026', project: 'fmu' },
-        { title: 'Selected for the onsite round', event: 'Hackathon Deeptech 2026, ICDeC ITB Innovation Park. Team NaS.', year: '2026', project: 'sebatt' }
-      ]
     },
 
     breakdown: {
@@ -351,7 +338,7 @@ export default {
       resume: 'DOWNLOAD CV',
       milestonesEyebrow: 'A FEW MILESTONES',
       milestonesTitle: ['FROM THE LAB.', 'TO THE BENCH.'],
-      milestones: [['Thesis defended', '2026', 'thesis'], ['First HIL test bench validated', '2026', 'hil-rl'], ['RFID logbook prototype', '2026', 'logbook']]
+      milestones: [['Thesis defended', 'Filter inductor saturation, 2026', 'thesis'], ['First HIL test bench validated', 'FPGA and STM32, 2026', 'hil-rl'], ['Copyright registered', 'Record 001478933, 2026', 'fmu'], ['Selected for a hackathon onsite round', 'Hackathon Deeptech, 2026', 'sebatt'], ['RFID logbook prototype', 'ESP32-C3, 2026', 'logbook']]
     },
 
     contact: {

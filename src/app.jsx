@@ -20,7 +20,7 @@ archive.sort((x, y) => (y.featured ? 1 : 0) - (x.featured ? 1 : 0));
 const byId = id => archive.find(p => p.id === id);
 const featured = archive.filter(p => p.featured);
 const experiences = data.experience.roles;
-const awards = T.awards.rows;
+const guidebooks = data.publications.items.filter(p => p.kind === 'Guidebook');
 
 const MotionContext = createContext(true);
 const EASE = [0.22, 1, 0.36, 1];
@@ -107,7 +107,7 @@ function Hero({ onProject }) {
     </motion.div>
     <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
       <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>{H.manifesto[0]}<br />{H.manifesto[1]}</p></div>
-      <div className="hero-stats"><div><span className="display">{archive.length}</span><p>{H.stats.projects[0]}<br/>{H.stats.projects[1]}</p></div><div><span className="display">{experiences.length}</span><p>{H.stats.roles[0]}<br/>{H.stats.roles[1]}</p></div><div className="hero-award-stat"><span className="display">{awards.length}</span><a href="#awards">{H.stats.recognition}<ArrowUpRight size={12}/></a></div><a href={data.cv} download aria-label={H.cv}><Download size={16}/><span>{H.cv}</span></a></div>
+      <div className="hero-stats"><div><span className="display">{archive.length}</span><p>{H.stats.projects[0]}<br/>{H.stats.projects[1]}</p></div><div><span className="display">{experiences.length}</span><p>{H.stats.roles[0]}<br/>{H.stats.roles[1]}</p></div><div className="hero-award-stat"><span className="display">{guidebooks.length}</span><a href="#publications">{H.stats.guidebooks}<ArrowUpRight size={12}/></a></div><a href={data.cv} download aria-label={H.cv}><Download size={16}/><span>{H.cv}</span></a></div>
     </motion.div>
     <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(featured[0])}><span className="play-circle"><ArrowUpRight size={12} /></span>{H.reel[0]}<span className="muted">{H.reel[1]}</span></button><span className="hero-scroll">{H.scroll} <ArrowDown size={13}/></span><span className="edition">{H.edition}</span></div>
   </section>;
@@ -205,31 +205,6 @@ function Portfolio({ onProject }) {
     <motion.div ref={rail.ref} className={rail.all ? 'project-grid' : 'project-grid rail'} layout layoutScroll {...rail.props}><AnimatePresence mode="popLayout">{results.map((p, i) => <ProjectCard key={p.category + p.title + p.media} project={p} index={i} onOpen={onProject}/>)}</AnimatePresence></motion.div>
     <RailProgress rail={rail}/>
     {results.length === 0 && <div className="empty-state"><p>Nothing found for “{query}”.</p><button className="text-link" onClick={() => { setQuery(''); setCategory(T.work.all); }}>{T.work.reset} <X size={15}/></button></div>}
-  </section>;
-}
-
-const LAUREL = 'M48 94C8 68 9 30 35 5M22 61C8 60 3 49 3 44c12 0 19 6 19 17zm-5-19C5 35 6 23 8 19c11 5 13 14 9 23zm7-20C15 12 20 3 24 0c7 8 6 16 0 22zM31 79C17 79 8 70 7 64c13-2 22 4 24 15zm-3-18c-5-10-2-19 7-25 5 11 1 20-7 25zm10 24c-6-11-4-20 5-27 6 9 5 20-5 27z';
-function Awards({ onProject }) {
-  const A = T.awards;
-  return <section id="awards" className="recognition section-wrap">
-    <Reveal className="recognition-intro">
-      <span className="eyebrow">{A.eyebrow}</span>
-      <h2 className="display">{A.title[0]}<br/><span className="accent">{A.title[1]}</span></h2>
-      <div className="award-total">
-        <svg viewBox="0 0 60 100" aria-hidden="true"><path d={LAUREL} fill="currentColor"/></svg>
-        <span className="display">{awards.length}</span>
-        <svg viewBox="0 0 60 100" aria-hidden="true"><g transform="translate(60 0) scale(-1 1)"><path d={LAUREL} fill="currentColor"/></g></svg>
-        <span className="award-total-label">{A.label}</span>
-      </div>
-      <p>{A.text}</p>
-      <button className="text-link award-proof" onClick={() => onProject(byId(awards[0].project))}>{A.button}<ArrowUpRight size={18}/></button>
-    </Reveal>
-    <div className="recognition-list">
-      <div className="recognition-list-head"><span>{A.listHead[0]}</span><span>{A.listHead[1]}</span></div>
-      <ol>{awards.map((award, i) => <Reveal as="li" className="recognition-row" key={award.title} delay={i * .045}>
-        <span className="award-index">0{i + 1}</span><div><h3>{award.title}</h3><p>{award.event}</p></div><span className="award-year display">{award.year}</span>
-      </Reveal>)}</ol>
-    </div>
   </section>;
 }
 
@@ -383,7 +358,6 @@ function App() {
         <Hero onProject={setProject}/>
         <Portfolio onProject={setProject}/>
         <Publications onProject={setProject}/>
-        <Awards onProject={setProject}/>
         <Breakdown/>
         <About/>
         <Journey onProject={setProject}/>

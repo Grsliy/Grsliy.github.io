@@ -1,6 +1,6 @@
 # Guntur Sulistyo CV
 
-Personal portfolio and CV site, live at [grsliy.github.io](https://grsliy.github.io/). The page covers projects, publications, recognition, education, and lab experience on a black and red layout. Projects and publications slide in one row, and Show All opens them as a grid. The text stays in plain language for recruiters, and technical details open from each project. The same content is exported as an A4 PDF for download.
+Personal portfolio and CV site, live at [grsliy.github.io](https://grsliy.github.io/). The page covers projects, publications, education, and lab experience on a black and red layout. Projects and publications slide in one row, and Show All opens them as a grid. The text stays in plain language for recruiters, and technical details open from each project. The same content is exported as an A4 PDF for download.
 
 Built with React 19, Framer Motion 12, and lucide-react, bundled by esbuild into static files for GitHub Pages.
 

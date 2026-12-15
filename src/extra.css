@@ -88,6 +88,11 @@
   .site .hero .hero-award-stat svg, .site .hero .hero-stats > a span { display: none; }
   .site .availability { max-width: 110px; line-height: 1.5; text-align: right; }
   .site .hero-description { font-size: 13px; }
+  .site .award-list { grid-template-columns: 1fr; }
+  .site .award-list > button { min-height: 60px; gap: 14px; font-size: 13px; }
+  .site .award-list small { font-size: 12px; }
+  .site .awards-panel > h3 br { display: inline; }
+  .site .awards-panel > h3 > span { margin-left: 0; }
   .site .project-caption { align-items: flex-start; }
   .site .project-caption h3 { font-size: 11px; }
   .project-grid:not(.rail) .project-card:not(:first-child) .project-type { display: none; }
