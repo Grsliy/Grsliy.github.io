@@ -238,18 +238,7 @@ export default {
       { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'process', year: '2026', cover: ['CORDIC', 'ON FPGA'], image: IMG + 'pub-cordic.svg', project: 'hil-gfl',
         title: 'Implementation of CORDIC and the Clarke-Park Transformation on FPGA with Verilog',
         text: 'Co-author. Computing sine, cosine, and coordinate transforms for inverter control, tested on a Cmod S7-25 board. In Indonesian.',
-        pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' },
-      { group: 'copyright', kind: 'Guidebook', status: 'Draft in progress', copyright: 'planned', year: '2026', cover: ['INVERTER', 'MODEL'], image: IMG + 'pub-model.svg', project: 'hil-gfl',
-        title: 'FPGA-Based Discrete Model of a Grid-Connected Inverter for Testing STM32 Control Systems',
-        text: 'Co-author. Building an inverter and grid model in Verilog to test control firmware. In Indonesian.',
-        pdf: 'Guidebook in Indonesian, co-author. Draft in progress.' },
-      { group: 'patent', kind: 'Simplified patent', status: 'In preparation', year: '2026', cover: ['HIL', 'SYSTEM'], image: IMG + 'pub-patent.svg',
-        title: 'Hardware-in-the-Loop Simulation System for Grid-Following Inverters',
-        text: 'Not filed yet. Details will follow after the application is filed.' },
-      { group: 'book', kind: 'Textbook', status: 'Draft in progress', year: '2026', cover: ['INVERTER', 'TEXTBOOK'], image: IMG + 'pub-textbook.svg',
-        title: 'Inverter: Topology, Modulation, Modeling, and Control',
-        text: 'For undergraduate students. In Indonesian.',
-        pdf: 'Undergraduate textbook in Indonesian. Draft in progress.' }
+        pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' }
     ]
   },
 
