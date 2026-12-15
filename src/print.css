@@ -1,0 +1,24 @@
+.cv { display: none; }
+
+/* print: one-column A4 CV, also used to make the PDF */
+@media print {
+  @page { size: A4; margin: 15mm 17mm; }
+  html, body { background: #fff; min-width: 0; }
+  body::after { display: none; }
+  :root { color-scheme: light; background: #fff; }
+  .site { display: none; }
+  .cv { display: block; font-size: 9.8pt; line-height: 1.42; color: #14222f; }
+  /* IBM Plex Sans keeps word spaces intact when the PDF text is extracted */
+  .cv, .cv h1, .cv h2, .cv h3 { font-family: 'IBM Plex Sans', sans-serif; text-wrap: wrap; }
+  .cv p, .cv li { line-height: 1.42; }
+  .cv h1 { font-size: 23pt; font-weight: 700; line-height: 1.15; }
+  .cv header p { font-size: 11pt; color: #0b5a94; font-weight: 500; }
+  .cv header .cv-contact { font-size: 9.5pt; color: #465665; font-weight: 400; margin-top: 2pt; }
+  .cv h2 { font-size: 12pt; font-weight: 700; color: #0b5a94; border-bottom: .8pt solid #b9c7d2; padding-bottom: 2pt; margin: 11pt 0 5pt; break-after: avoid; }
+  .cv h3 { font-size: 10.3pt; font-weight: 600; }
+  .cv-item { margin-bottom: 6pt; break-inside: avoid; }
+  .cv-row { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
+  .cv-row span { font-size: 9.2pt; color: #465665; white-space: nowrap; }
+  .cv-place { color: #465665; font-size: 9.3pt; }
+  .cv ul { list-style: disc; padding-left: 13pt; }
+}
