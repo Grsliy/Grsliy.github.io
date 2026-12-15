@@ -19,14 +19,17 @@ export default {
     github: { label: 'github.com/Grsliy', url: 'https://github.com/Grsliy' }
   },
 
-  nav: [['about', 'About'], ['experience', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['education', 'Education'], ['contact', 'Contact']],
+  nav: [['about', 'About'], ['projects', 'Projects'], ['experience', 'Experience'], ['skills', 'Skills'], ['education', 'Education'], ['contact', 'Contact']],
 
   hero: {
     lead: 'I am a final-year student at Universitas Gadjah Mada and an assistant at its Power Electronics Laboratory. I design, simulate, and test the electronics and software that control power converters, the equipment that connects sources such as solar panels and batteries to the grid.',
     cv: 'Download CV (PDF)',
-    projects: 'View projects',
-    caption: 'Three-phase currents and the switching signal that produces them'
+    projects: 'View projects'
   },
+
+  // Names along the signal line, one per section, from direct to alternating current
+  stages: { about: 'DC', simulator: 'Switching', projects: 'PWM', experience: 'Filtering', contact: 'Three-phase AC' },
+  motion: { on: 'Motion on', off: 'Motion off' },
 
   glance: [
     ['Education', 'Electrical Engineering, Universitas Gadjah Mada, 2022–2026'],
@@ -44,6 +47,19 @@ export default {
       ['Prototyping and testing', 'I take devices from circuit to working prototype, including an RFID visitor logbook with its own circuit board and online record.'],
       ['Teaching and documentation', 'I prepared quizzes and graded work as a teaching assistant, and I am drafting a university textbook on inverters.']
     ]
+  },
+
+  simulator: {
+    title: 'Try an inverter',
+    text: 'An inverter switches direct current on and off thousands of times a second. A filter then smooths the pulses into alternating current. Move the sliders to clean up the current.',
+    frequency: 'Switching frequency',
+    filter: 'Filter size',
+    voltage: 'Inverter output voltage',
+    current: 'Current after the filter',
+    distortion: 'Current distortion',
+    good: 'Smooth enough for the grid, where 5% is a common limit.',
+    bad: 'Too rough for the grid, where 5% is a common limit.',
+    note: 'Calculated in your browser for one phase of a three-phase inverter with a 700 V supply, a 20 Ω load, and 50 Hz output.'
   },
 
   experience: {
@@ -85,7 +101,7 @@ export default {
 
   projects: {
     title: 'Projects',
-    note: 'Open a project for photos, measurements, and technical details.',
+    note: 'Four main projects first. Each one opens to photos, measurements, and technical details.',
     status: { done: 'Completed', prototype: 'Prototype', progress: 'In progress' },
     result: 'Result',
     open: 'View details',
@@ -93,7 +109,7 @@ export default {
     technical: 'Technical details',
     specs: 'Specifications',
     more: 'More projects',
-    // featured projects get a large card, the others go in the list below
+    // featured projects get a full panel, the others go in the list below
     items: [
       {
         id: 'thesis', featured: true, status: 'done', year: '2026', kind: 'Bachelor thesis',
@@ -113,6 +129,13 @@ export default {
           [IMG + 'thesis-thd.webp', 'Low-order THD versus injection current: open loop, closed loop, and ideal inductor.'],
           [IMG + 'thesis-saturation.webp', 'Output current with an ideal inductor and with the saturating model.']
         ],
+        // Low-order THD in percent, thesis table of open-loop and closed-loop results
+        chart: {
+          title: 'Distortion in the current sent to the grid',
+          x: 'Current (A)', y: 'Distortion (%)', limit: [9.08, 'Saturation point'],
+          series: ['Without control', 'With control'],
+          rows: [[5.32, 0.97, 0.04], [8.48, 0.78, 0.12], [10.70, 1.34, 0.22], [14.96, 2.64, 0.90], [18.31, 4.27, 1.33], [21.38, 5.42, 2.76]]
+        },
         links: []
       },
       {
