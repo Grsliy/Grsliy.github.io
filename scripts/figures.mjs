@@ -84,37 +84,10 @@ await save('cover-fmu.svg', svg(1440, 900, grid(1440, 900, 90)
   await save('cover-sebatt.svg', svg(1440, 900, b));
 }
 
-// Publication covers. The page sets the title on top, so the art stays in the lower half.
+// Covers for publications without their own cover design. The page sets the title on top, so the art stays in the lower half.
 {
   const w = 600, h = 800, cover = (name, b) => save(name, svg(w, h, grid(w, h, 60) + b));
   const curve = (fn, x0 = 0, x1 = w) => { const p = []; for (let x = x0; x <= x1; x += 2) p.push([x, fn(x)]); return poly(p); };
-  const wave = (k, amp = 105) => curve(x => 570 - amp * Math.sin(2 * Math.PI * x / 400 - k * 2 * Math.PI / 3));
-  await cover('pub-textbook.svg', path(wave(0), RED, 6) + path(wave(1), INK, 6) + path(wave(2), '#7b7371', 6));
-  // Current: one phase with switching ripple
-  const tri = x => { const p = x / 22 - Math.floor(x / 22); return p < 0.5 ? 4 * p - 1 : 3 - 4 * p; };
-  await cover('pub-current.svg', path('M0 570H600', '#5a5250', 3) + path(curve(x => 570 - 115 * Math.sin(2 * Math.PI * x / 400) - 13 * tri(x)), RED, 6));
-  // Voltage: SPWM pulses with the voltage they average to
-  const v = x => 0.85 * Math.sin(2 * Math.PI * x / 400); let d = `M0 ${v(0) > tri(0) ? 450 : 690}`, on = v(0) > tri(0);
-  for (let x = 0; x <= w; x += 0.5) { const s = v(x) > tri(x); if (s !== on) { d += `H${x}V${s ? 450 : 690}`; on = s; } }
-  await cover('pub-voltage.svg', path(d + `H${w}`, '#5f5856', 3) + path(curve(x => 570 - 120 * v(x)), RED, 7));
-  // Discrete model: a sine computed in fixed steps
-  {
-    const y = x => 570 - 110 * Math.sin(2 * Math.PI * x / 400); let s = `M0 ${y(0)}`, dots = '';
-    for (let x = 25; x <= w; x += 25) { s += `H${x}V${y(x).toFixed(1)}`; dots += `<circle cx="${x}" cy="${y(x).toFixed(1)}" r="6" fill="${INK}"/>`; }
-    await cover('pub-model.svg', path('M0 570H600', '#5a5250', 3) + path(curve(y), '#7b7371', 4) + path(s, RED, 5) + dots);
-  }
-  // Patent: only the general test loop, nothing about the invention
-  {
-    const tag = (x, y, t, c) => `<rect x="${x}" y="${y}" width="210" height="110" fill="${BG}" stroke="${c}" stroke-width="5"/>` + text(x + 105, y + 67, t, 34, INK, 'text-anchor="middle" font-weight="700"');
-    await cover('pub-patent.svg', path('M165 500V440H435V500M435 610V670H165V610', RED, 6) + path('M421 478L435 502L449 478M151 632L165 608L179 632', RED, 6) + tag(60, 500, 'MODEL', INK) + tag(330, 500, 'CONTROL', INK));
-  }
-  // CORDIC: the vector turns toward the 60 degree target in smaller and smaller steps
-  {
-    const ox = 90, oy = 720, L = 330, target = 60, at = (deg, l = L) => `${(ox + l * Math.cos(deg * Math.PI / 180)).toFixed(1)} ${(oy - l * Math.sin(deg * Math.PI / 180)).toFixed(1)}`;
-    let z = 0, b = path(`M${ox} ${oy - L - 30}V${oy}H${ox + L + 60}`, '#5a5250', 3) + path(`M${at(0)}A${L} ${L} 0 0 0 ${at(90)}`, '#5f5856', 3, 'stroke-dasharray="8 10"');
-    for (let k = 0; k < 6; k++) { z += (z < target ? 1 : -1) * Math.atan(2 ** -k) * 180 / Math.PI; b += path(`M${ox} ${oy}L${at(z)}`, k < 5 ? '#8b8381' : RED, k < 5 ? 3 : 8); }
-    await cover('pub-cordic.svg', b);
-  }
   // Illustration of saturation: flux linkage flattens, the ideal inductor stays straight
   await cover('pub-thesis.svg', path('M60 420V710H560', '#5a5250', 3) + path('M60 710L420 430', INK, 5, 'stroke-dasharray="12 12"') + path(curve(x => 710 - 215 * Math.tanh((x - 60) * 280 / 360 / 215), 60, 560), RED, 7));
 }
