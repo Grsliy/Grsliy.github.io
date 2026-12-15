@@ -223,6 +223,46 @@ function Breakdown() {
   </section>;
 }
 
+// Filter inductance against current, with the distortion measured at six simulated currents.
+function Saturation({ onProject }) {
+  const S = T.saturation, { points, model } = S;
+  const enabled = useContext(MotionContext);
+  const [step, setStep] = useState(S.start);
+  const [amps, open, closed, note] = points[step];
+  const AXIS = { amps: 24, henry: 5, bar: 6 };
+  const inductance = a => model.inductance / (1 + (a / model.current) ** 2);
+  const x = a => a / AXIS.amps * 100, y = a => 100 - inductance(a) / AXIS.henry * 100;
+  const curve = 'M' + Array.from({ length: 97 }, (_, i) => i / 4).map(a => `${x(a).toFixed(2)} ${y(a).toFixed(2)}`).join('L');
+  const moving = useSpring(amps, { stiffness: 120, damping: 24 });
+  useEffect(() => { enabled ? moving.set(amps) : moving.jump(amps); }, [amps, enabled, moving]);
+  const left = useTransform(moving, a => `${x(a)}%`), top = useTransform(moving, a => `${y(a)}%`);
+  const clipPath = useTransform(moving, a => `inset(-10% ${100 - x(a)}% -10% 0)`);
+  const removed = Math.round((1 - closed / open) * 100);
+  const drawing = (className, style) => <motion.svg className={className} style={style} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={curve} vectorEffect="non-scaling-stroke"/></motion.svg>;
+  return <section className="saturation section-wrap" aria-labelledby="saturation-title">
+    <Reveal className="saturation-copy"><span className="eyebrow">{S.eyebrow}</span><h2 id="saturation-title" className="display">{S.title[0]}<br/><span className="accent">{S.title[1]}</span></h2><p>{S.text}</p><button className="text-link" onClick={() => onProject(byId('thesis'))}>{S.button}<ArrowUpRight size={18}/></button><span className="saturation-credit">{S.credit[0]}<br/>{S.credit[1]}</span></Reveal>
+    <Reveal className="saturation-panel">
+      <div className="saturation-head"><span>{S.curve}</span><span>{inductance(amps).toFixed(1)} of {model.inductance.toFixed(1)} mH</span></div>
+      <div className="saturation-chart" role="img" aria-label={`${S.curve} falls from ${model.inductance.toFixed(1)} mH at low current to ${inductance(amps).toFixed(1)} mH at ${amps.toFixed(2)} A`}>
+        {drawing('curve-rest')}{drawing('curve-done', { clipPath })}
+        <span className="saturation-limit" style={{ left: `${x(model.current)}%` }}><span>{model.current.toFixed(1)} A, {S.limit}</span></span>
+        {points.map(([a]) => <span key={a} className="saturation-mark" style={{ left: `${x(a)}%`, top: `${y(a)}%` }}/>)}
+        <span className="saturation-axis"><span>0 A</span><span>{AXIS.amps} A</span></span>
+        <motion.span className="saturation-dot" style={{ left, top }}/>
+      </div>
+      <label className="saturation-slider"><span>{S.slider}</span><output>{amps.toFixed(2)} A</output>
+        <input type="range" min="0" max={points.length - 1} step="1" value={step} onChange={e => setStep(Number(e.target.value))} style={{ '--fill': `${step / (points.length - 1) * 100}%` }} aria-valuetext={`${amps.toFixed(2)} A. ${S.bars[0]} ${open.toFixed(2)}%, ${S.bars[1].toLowerCase()} ${closed.toFixed(2)}%`}/>
+      </label>
+      <div className="saturation-ticks" aria-hidden="true">{points.map(([a], i) => <span key={a} className={i === step ? 'current' : ''} onClick={() => setStep(i)}>{a.toFixed(1)}</span>)}</div>
+      <div className="saturation-result">
+        <div className="saturation-bars">{[open, closed].map((value, i) => <div key={S.bars[i]} className={i ? 'controlled' : ''}><span>{S.bars[i]}</span><strong>{value.toFixed(2)}%</strong><i><b style={{ width: `${value / AXIS.bar * 100}%` }}/></i></div>)}</div>
+        <p className="saturation-removed"><span className="display">{removed}%</span>{S.removed}</p>
+      </div>
+      <p className="saturation-note">{note}</p>
+    </Reveal>
+  </section>;
+}
+
 function Publications({ onProject }) {
   const P = T.publications;
   const { items, groups, all } = data.publications;
@@ -359,6 +399,7 @@ function App() {
         <Portfolio onProject={setProject}/>
         <Publications onProject={setProject}/>
         <Breakdown/>
+        <Saturation onProject={setProject}/>
         <About/>
         <Journey onProject={setProject}/>
         <Contact onProject={setProject}/>

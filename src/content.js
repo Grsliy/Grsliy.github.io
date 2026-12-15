@@ -312,6 +312,30 @@ export default {
       caption: ['DRAG TO COMPARE', 'DRAG / SCROLL']
     },
 
+    // Numbers from Table 4.6 and Equation 3-6 of the thesis. points: current (A), distortion without control (%), with control (%), note.
+    saturation: {
+      eyebrow: 'FROM MY THESIS',
+      title: ['WHEN THE CORE', 'SATURATES.'],
+      text: 'The filter of an inverter uses a coil on a magnetic core. At high current the core saturates, the coil loses inductance, and the output current becomes distorted. I simulated how much of that distortion a control system can remove.',
+      credit: ['LTspice simulation, not a hardware test', 'Distortion is low-order THD. Current is the peak of the 50 Hz component.'],
+      button: 'VIEW THE THESIS PROJECT',
+      slider: 'Turn up the current',
+      curve: 'Filter inductance',
+      limit: 'half is lost',
+      bars: ['Distortion without control', 'Distortion with control'],
+      removed: 'of the distortion removed by control',
+      model: { inductance: 4.854, current: 9.08 },
+      start: 2,
+      points: [
+        [5.32, 0.97, 0.04, 'Below saturation. Control removes almost all of the distortion.'],
+        [8.48, 0.78, 0.12, 'Just below saturation. Distortion stays low, and control removes most of it.'],
+        [10.70, 1.34, 0.22, 'Close to the rated current. The core is already saturating, but distortion is still low.'],
+        [14.96, 2.64, 0.90, 'Well past saturation. Distortion doubles, and control removes about two thirds of it.'],
+        [18.31, 4.27, 1.33, 'Twice the saturation current. Distortion keeps growing with the current.'],
+        [21.38, 5.42, 2.76, 'The highest current tested. Control removes only about half of the distortion.']
+      ]
+    },
+
     publications: { eyebrow: '02 / PUBLICATIONS', title: 'PUBLICATIONS & WRITING', view: 'View the project' },
 
     about: {

@@ -26,6 +26,10 @@ The bundle and the PDF are generated and not committed.
 
 The before and after slider shows one phase over one 50 Hz cycle. The calculation compares three sine references with a 3 kHz triangle carrier, builds the phase voltage of a two-level inverter, and solves the current of a series load of 10 mH and 20 Ω. The supply is 700 V and the modulation index is 0.9. The total harmonic distortion of the resulting current is 5.2%.
 
+## Thesis Section
+
+The slider steps through six operating points from the bachelor thesis and compares current distortion without and with control. The numbers are low-order THD values from LTspice simulation, Table 4.6 of the thesis. The inductance curve follows the core model in Equation 3-6, L = L0 / (1 + (I / Isat)²), with L0 = 4.854 mH and Isat = 9.08 A. No values are interpolated between the operating points. The data sits in the saturation block of content.js.
+
 ## Previous Versions
 
 | Release | Design |
