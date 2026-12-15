@@ -370,7 +370,7 @@ export default {
       title: ['LET’S WORK', 'TOGETHER'],
       text: 'I am open to internships and roles in power electronics, embedded systems, and energy.',
       ctaEmail: 'SEND AN EMAIL', ctaLinkedin: 'MESSAGE ME ON LINKEDIN',
-      card: { top: ['GUNTUR', 'THESIS / LTSPICE'], title: ['GRID-CONNECTED', 'INVERTER.'], caption: 'OPEN THE THESIS PROJECT.' }
+      card: { project: 'hil-rl', top: ['GUNTUR', 'FPGA / STM32'], title: ['REAL-TIME', 'TEST BENCH.'], caption: 'OPEN THE TEST BENCH PROJECT.', aria: 'Open the test bench project' }
     }
   },
 

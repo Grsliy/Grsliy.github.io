@@ -127,6 +127,9 @@
   .saturation-note { min-height: 66px; }
 }
 
+.site .reel-screen > .media-image { opacity: .3; filter: saturate(.6); }
+.site .award-list > button > span:first-child { min-width: 16px; }
+
 /* The template sets much of its small text at 6 to 10 px. These rules raise it. */
 .site :is(.hero-bottom, .reel-button, .reel-button .muted, .hero-scroll, .edition,
   .motion-toggle span, .search-box span, .project-type, .project-category, .eyebrow, .award-total-label,
