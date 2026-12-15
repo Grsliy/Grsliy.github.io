@@ -1,157 +1,107 @@
 /*
   All text on the site lives here. Edit this file, then run "npm run build"
   (or push to main and let GitHub Actions build it).
-  Fields left as '' are hidden on the page.
+  Fields left as '' are hidden on the page and in the PDF.
 */
 const IMG = './Asset/img/';
 
 export default {
-  name: ['GUNTUR', 'SULISTYO'],
-  fullName: 'Guntur Sulistyo',
-  partNo: 'GS-2022',
-  rev: 'REV 2026.12',
-  role: 'Electrical Engineering · Power Electronics Laboratory, UGM',
+  name: 'Guntur Sulistyo',
+  headline: 'Electrical Engineering, focused on power electronics and embedded systems',
   location: 'Yogyakarta, Indonesia',
   portrait: IMG + 'portrait.webp',
   portraitAlt: 'Guntur Sulistyo in a white shirt and grey plaid vest',
+  cv: './Asset/Guntur-Sulistyo-CV.pdf',
 
   contact: {
     email: '',
-    github: { label: 'github.com/Grsliy', url: 'https://github.com/Grsliy' },
-    linkedin: { label: 'linkedin.com/in/guntur-sulistyo', url: 'https://www.linkedin.com/in/guntur-sulistyo' }
+    linkedin: { label: 'linkedin.com/in/guntur-sulistyo', url: 'https://www.linkedin.com/in/guntur-sulistyo' },
+    github: { label: 'github.com/Grsliy', url: 'https://github.com/Grsliy' }
   },
 
-  nav: [['overview', 'Overview'], ['pinout', 'Skills'], ['timing', 'Experience'], ['applications', 'Projects'], ['characteristics', 'Results'], ['ordering', 'Contact']],
+  nav: [['about', 'About'], ['experience', 'Experience'], ['projects', 'Projects'], ['skills', 'Skills'], ['education', 'Education'], ['contact', 'Contact']],
 
   hero: {
-    meta: ['ELECTRICAL ENGINEERING', 'UNIVERSITAS GADJAH MADA', 'YOGYAKARTA, ID'],
-    lead: 'Final-year electrical engineering student at Universitas Gadjah Mada and assistant at its Power Electronics Laboratory. I model, control, and test power converters, mostly on FPGAs and STM32 microcontrollers.',
-    features: [
-      'FPGA hardware-in-the-loop for three-phase inverters, validated against hand calculations',
-      'Thesis on filter-inductor saturation in a grid-connected inverter, defended in 2026',
-      'Co-creator of a registered copyright for an FMU-based inverter current controller',
-      'Verilog, STM32, PLECS, LTspice, Python'
-    ],
-    ctaPrimary: 'See projects',
-    ctaPrint: 'Print CV',
-    scope: { title: 'PLANT CURRENTS', timebase: '5 ms/div', channels: [['CH1', 'ia'], ['CH2', 'ib'], ['CH3', 'ic'], ['CH4', 'SPWM a']] }
+    lead: 'I am a final-year student at Universitas Gadjah Mada and an assistant at its Power Electronics Laboratory. I design, simulate, and test the electronics and software that control power converters, the equipment that connects sources such as solar panels and batteries to the grid.',
+    cv: 'Download CV (PDF)',
+    projects: 'View projects',
+    caption: 'Three-phase currents and the switching signal that produces them'
   },
 
-  overview: {
-    eyebrow: '01',
-    title: 'General Description',
-    text: [
-      'Most of my work is on inverters: modeling them, controlling them, and testing the controller before it reaches real hardware.',
-      'My main lab project runs an inverter’s power stage as a real-time model on an FPGA, written in Verilog, while an STM32 drives it with the same PWM and SPI signals it would use on a real converter. I like work that moves between simulation and the bench, from a model or a firmware build to a waveform on the oscilloscope.'
-    ],
-    facts: [
-      ['Based in', 'Yogyakarta, Indonesia'],
-      ['Focus', 'Power electronics, FPGA, embedded systems'],
-      ['Languages', 'Indonesian, English']
-    ],
-    education: {
-      label: 'Education',
-      degree: 'Bachelor of Engineering (S.T.), Electrical Engineering',
-      school: 'Universitas Gadjah Mada, Yogyakarta',
-      years: '2022 – 2026',
-      thesis: 'Thesis: Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter'
-    }
-  },
+  glance: [
+    ['Education', 'Electrical Engineering, Universitas Gadjah Mada, 2022–2026'],
+    ['Current role', 'Laboratory Assistant, Power Electronics Laboratory'],
+    ['Looking for', 'Internships and roles in power electronics, embedded systems, and energy'],
+    ['Languages', 'Indonesian, English']
+  ],
 
-  pinout: {
-    eyebrow: '02',
-    title: 'Pin Configuration',
-    note: 'Skills as pins of a 14-pin package. Hover or focus a row to find the pin.',
-    chip: ['GS-2022', 'SKILLS'],
-    sides: ['HARDWARE & FIRMWARE', 'SIMULATION & SOFTWARE'],
-    // pins 1-7 run down the left side, 8-14 run up the right side
-    pins: [
-      ['VERILOG', 'HDL', 'FPGA plant models for HIL, SeBatt chip IP'],
-      ['VIVADO', 'TOOL', 'Synthesis and timing on Cmod S7-25 and Nexys A7-100T'],
-      ['STM32', 'MCU', 'F401 and G474: SPWM, SPI, ADC, closed-loop excitation'],
-      ['ESP32', 'MCU', 'ESP32-C3 for the RFID lab logbook'],
-      ['KICAD', 'PCB', 'Single-sided logbook board, 46 × 48 mm'],
-      ['RT BOX', 'HIL', 'PLECS RT Box 2 for SPI link and HIL tests'],
-      ['BENCH', 'LAB', 'Oscilloscope measurement, breadboard prototyping'],
-      ['LATEX', 'DOC', 'Thesis and the inverter textbook draft'],
-      ['COCOTB', 'VERIF', 'Python testbenches for the SeBatt RTL'],
-      ['PYTHON', 'SW', 'Bit-exact verification models, data processing'],
-      ['MODELICA', 'SIM', 'OpenModelica models and FMU export (FMI)'],
-      ['SIMULINK', 'SIM', 'MATLAB/Simulink FMU import tests'],
-      ['LTSPICE', 'SIM', 'Nonlinear inductor model, gate-driver circuits'],
-      ['PLECS', 'SIM', 'Inverter and grid models, reference results']
+  about: {
+    title: 'About',
+    text: 'Most of my work is on inverters, which turn direct current into the alternating current used by the grid. I build the computer model, write the control program, and check the result on real equipment with an oscilloscope.',
+    strengths: [
+      ['Simulation and analysis', 'I model circuits before they are built. My thesis measured how a saturating component distorts the current an inverter sends to the grid.'],
+      ['Embedded and FPGA development', 'I program microcontrollers and FPGA chips. At the lab, I build test benches that let a controller be tested before it is connected to a real inverter.'],
+      ['Prototyping and testing', 'I take devices from circuit to working prototype, including an RFID visitor logbook with its own circuit board and online record.'],
+      ['Teaching and documentation', 'I prepared quizzes and graded work as a teaching assistant, and I am drafting a university textbook on inverters.']
     ]
   },
 
-  timing: {
-    eyebrow: '03',
-    title: 'Timing Diagram',
-    note: 'Roles, then dated milestones from December 2025 to December 2026.',
+  experience: {
+    title: 'Experience',
     roles: [
       {
         title: 'Laboratory Assistant',
-        place: 'Power Electronics Laboratory, DTETI UGM',
-        when: 'Current',
+        place: 'Power Electronics Laboratory, Universitas Gadjah Mada',
+        when: 'Present',
         points: [
-          'Builds FPGA-based hardware-in-the-loop rigs for three-phase inverters, from the RL-load version to a grid-following one.',
-          'Builds lab tools, including an RFID visitor logbook and a B-H curve tracer for magnetic cores.'
+          'Build real-time test benches for three-phase inverters, so control software can be tested without a physical inverter.',
+          'Checked the first test bench against hand calculations. Period, phase, and amplitude all matched.',
+          'Build tools for the lab, including an RFID visitor logbook and an instrument that measures magnetic cores.'
         ]
       },
       {
         title: 'Research Contributor, P2M Grant',
-        place: 'FMU models of a three-phase inverter',
+        place: 'Inverter simulation models, Universitas Gadjah Mada',
         when: '2026',
         points: [
-          'Inverter models packaged as FMUs so the same model runs in PLECS, OpenModelica, and MATLAB/Simulink.',
-          'Co-creator of the registered copyright “FMU-Based Current Control System for a Three-Phase Inverter” (record 001478933, held by UGM).'
+          'Worked on inverter models in a standard format, so one model can be reused in several simulation programs.',
+          'Co-created a registered copyright for an inverter current control program, held by the university.'
         ]
       },
       {
         title: 'Teaching Assistant, Vectors and Matrices',
-        place: 'Class A, DTETI UGM',
+        place: 'Department of Electrical and Information Engineering, Universitas Gadjah Mada',
         when: '2026',
-        points: ['Prepared quizzes and answer keys, and graded homework and quizzes.']
+        points: ['Prepared quizzes and answer keys, and graded homework and quizzes for one class.']
       },
       {
         title: 'Hackathon Participant, Team NaS',
         place: 'Hackathon Deeptech 2026, ICDeC ITB Innovation Park',
-        when: 'Oct 2026',
-        points: ['Mini proposal passed selection for the onsite round. Built the SeBatt secure battery chip in Verilog with the team.']
+        when: 'October 2026',
+        points: ['Our proposal was selected for the onsite round, where the team built a chip design that detects tampered battery records.']
       }
-    ],
-    start: [2025, 12],
-    end: [2026, 12],
-    lanes: ['THESIS', 'RESEARCH', 'TEACHING', 'EVENTS', 'PROJECTS'],
-    events: [
-      { lane: 'PROJECTS', from: [2025, 12], label: 'Power electronics final project on GitHub' },
-      { lane: 'THESIS', from: [2026, 8], label: 'Thesis submitted for defense' },
-      { lane: 'RESEARCH', from: [2026, 8], label: 'FMU current controller published, copyright filed' },
-      { lane: 'RESEARCH', from: [2026, 9], label: 'HIL with RL load validated on hardware' },
-      { lane: 'TEACHING', from: [2026, 9], to: [2026, 12], label: 'TA, Vectors and Matrices' },
-      { lane: 'EVENTS', from: [2026, 10], label: 'Hackathon Deeptech 2026, 21–23 Oct' },
-      { lane: 'THESIS', from: [2026, 11], label: 'Thesis revisions completed' }
     ]
   },
 
-  applications: {
-    eyebrow: '04',
-    title: 'Application Information',
-    note: 'Projects, each marked with its status the way a datasheet marks a part.',
-    all: 'All',
-    status: {
-      production: ['PRODUCTION DATA', 'Done and validated'],
-      sample: ['ENGINEERING SAMPLE', 'Working prototype, parts validated'],
-      preview: ['PRODUCT PREVIEW', 'In design or in progress']
-    },
-    open: 'Details',
+  projects: {
+    title: 'Projects',
+    note: 'Open a project for photos, measurements, and technical details.',
+    status: { done: 'Completed', prototype: 'Prototype', progress: 'In progress' },
+    result: 'Result',
+    open: 'View details',
     close: 'Close',
-    specs: 'Key specifications',
-    projects: [
+    technical: 'Technical details',
+    specs: 'Specifications',
+    more: 'More projects',
+    // featured projects get a large card, the others go in the list below
+    items: [
       {
-        id: 'thesis', status: 'production', year: '2026', kind: 'Bachelor thesis',
-        tags: ['Power electronics', 'Research'],
-        title: 'Filter Inductor Saturation in a Grid-Connected Inverter',
-        summary: 'How a saturating L-filter inductor distorts the output current of a three-phase grid-connected inverter, and how much closed-loop current control can recover.',
+        id: 'thesis', featured: true, status: 'done', year: '2026', kind: 'Bachelor thesis',
+        title: 'Current Quality of a Grid-Connected Inverter',
+        formal: 'Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter',
+        summary: 'Inverter filters lose effectiveness at high current, which distorts the electricity sent to the grid. I simulated the effect and measured how much a control system can correct it.',
+        result: 'In simulation, current control cut low-order distortion by 85 to 96% while the current stayed below the saturation point.',
+        skills: ['LTspice', 'Circuit modeling', 'Data analysis'],
         points: [
           'Modeled a sendust powder-core inductor (KS250-060A-HF) as a nonlinear element in LTspice, using the flux-linkage versus current curve from its datasheet.',
           'Compared it with an ideal inductor across injection current and DC-link voltage, in open loop and with closed-loop current control.',
@@ -166,15 +116,16 @@ export default {
         links: []
       },
       {
-        id: 'hil-rl', status: 'production', year: '2026', kind: 'Lab project',
-        tags: ['FPGA', 'Embedded', 'Power electronics'],
-        title: 'FPGA Hardware-in-the-Loop: Three-Phase Inverter with RL Load',
-        summary: 'A low-cost HIL rig. An FPGA runs the inverter and load model in real time, and an STM32 drives it with SPWM the way it would drive a real inverter.',
+        id: 'hil-rl', featured: true, status: 'done', year: '2026', kind: 'Laboratory project', cover: IMG + 'hil-rl-bench.webp',
+        title: 'Real-Time Test Bench for Inverter Controllers',
+        formal: 'FPGA hardware-in-the-loop (HIL) for a three-phase inverter with an RL load',
+        summary: 'A low-cost bench where an FPGA chip imitates an inverter and its load in real time. The controller behaves as if it were connected to real equipment.',
+        result: 'The measured currents matched hand calculations for period, phase shift, and amplitude.',
+        skills: ['FPGA (Verilog)', 'STM32', 'Oscilloscope testing'],
         points: [
           'Plant model of a three-phase inverter with an RL load runs on a Digilent Cmod S7-25.',
           'An STM32F401 generates three SPWM signals. The FPGA computes ia, ib, and ic and sends them back over SPI, and the STM32 forwards them to a PC over UART.',
-          'The FPGA also outputs the currents as PWM through RC filters, so the waveforms can be checked directly on an oscilloscope.',
-          'Validated end to end: HIL currents match hand calculations for period, phase shift, and amplitude.'
+          'The FPGA also outputs the currents as PWM through RC filters, so the waveforms can be checked directly on an oscilloscope.'
         ],
         specs: [['Plant', 'Cmod S7-25 (Spartan-7)'], ['Controller', 'STM32F401'], ['Link', 'PWM lines + SPI'], ['Control', 'Open-loop SPWM']],
         figures: [
@@ -185,137 +136,147 @@ export default {
         links: []
       },
       {
-        id: 'hil-gfl', status: 'sample', year: '2026', kind: 'Lab team project',
-        tags: ['FPGA', 'Power electronics'],
-        title: 'FPGA HIL for a Grid-Following Inverter',
-        summary: 'The grid-connected version of the HIL rig. The inverter and grid run on a Nexys A7-100T, the controller runs on an STM32 NUCLEO-G474RE, and control is added step by step.',
+        id: 'logbook', featured: true, status: 'prototype', year: '2026', kind: 'Laboratory tool',
+        title: 'RFID Visitor Logbook',
+        formal: 'ESP32-C3 card reader with a Google Sheets record',
+        summary: 'Registered visitors tap a card at the lab door instead of signing a paper guest book. Each visit is saved to an online spreadsheet.',
+        result: 'The prototype reads cards, greets visitors by name, and records visits without a computer at the door.',
+        skills: ['ESP32', 'PCB design (KiCad)', 'Google Apps Script'],
+        points: [
+          'An ESP32-C3 reads the card through an MFRC522 and posts the UID over HTTPS to Google Apps Script, which matches it and logs the time in a Google Sheet.',
+          'An OLED greets the visitor by name or flags an unregistered card, with green and red LEDs.',
+          'Single-sided 46 × 48 mm PCB in KiCad, laid out for toner transfer, and a 3D-printed case.'
+        ],
+        specs: [['MCU', 'ESP32-C3'], ['Reader', 'MFRC522'], ['Backend', 'Google Apps Script'], ['PCB', '46 × 48 mm']],
+        figures: [
+          [IMG + 'logbook-welcome.webp', 'Welcome screen after a registered tap.'],
+          [IMG + 'logbook-prototype.webp', 'Breadboard prototype: ESP32-C3 SuperMini, RC522 reader, and OLED.']
+        ],
+        links: [['Earlier version on GitHub', 'https://github.com/Grsliy/Tapping-system-for-laboratory']]
+      },
+      {
+        id: 'hil-gfl', featured: true, status: 'progress', year: '2026', kind: 'Laboratory team project',
+        title: 'Test Bench for Grid-Connected Inverters',
+        formal: 'FPGA hardware-in-the-loop (HIL) for a grid-following inverter',
+        summary: 'The next version of the test bench adds a simulated electricity grid, so controllers for solar and battery inverters can be tested the same way.',
+        result: 'The FPGA model matches its software reference exactly and meets the timing requirement for its 10 MHz clock.',
+        skills: ['FPGA (Verilog)', 'Python', 'PLECS'],
         points: [
           'Plant model derived in continuous and discrete form (forward Euler, 100 ns step) as the basis for the RTL.',
           'The plant RTL matches a Python verification model bit for bit and meets timing at 10 MHz.',
           'The SPI link between a PLECS RT Box 2 and the FPGA is tested on hardware at 1 MHz.',
-          'A PLECS model serves as the reference for comparing final results.'
+          'Control runs on an STM32 NUCLEO-G474RE and is added step by step. A PLECS model serves as the reference for final results.'
         ],
         specs: [['Plant', 'Nexys A7-100T'], ['Controller', 'NUCLEO-G474RE'], ['Step', '100 ns'], ['Clock', '10 MHz']],
         figures: [[IMG + 'hil-gfl-pwm.webp', 'PWM with deadtime, measured on the oscilloscope.']],
         links: []
       },
       {
-        id: 'fmu', status: 'sample', year: '2026', kind: 'P2M research grant',
-        tags: ['Power electronics', 'Research'],
-        title: 'FMU Inverter Models for PLECS, OpenModelica, and Simulink',
-        summary: 'Three-phase inverter models packaged as Functional Mock-up Units under the FMI standard, so one model runs across simulation tools.',
+        id: 'sebatt', status: 'prototype', year: '2026', kind: 'Hackathon team project',
+        title: 'SeBatt: Tamper Detection for EV Batteries',
+        formal: 'Secure battery identity chip, Hackathon Deeptech 2026, IoT track',
+        summary: 'A chip design that signs each battery reading, so a battery swap station can tell whether the record was edited.',
+        result: 'All 26 simulation tests of the authentication chain passed.',
+        skills: ['Verilog', 'Hardware security', 'Python'],
         points: [
-          'Models range from an open-loop SPWM inverter to a grid-following inverter with PLL, P/Q control, and a dq current loop.',
-          'Models are exported from PLECS and OpenModelica, then imported and tested in the other tools.',
-          'Registered copyright, computer program: “FMU-Based Current Control System for a Three-Phase Inverter”, record 001478933 (2026), co-created, held by Universitas Gadjah Mada.'
-        ],
-        specs: [['Standard', 'FMI'], ['Tools', 'PLECS, OpenModelica, Simulink'], ['Copyright', '001478933']],
-        figures: [],
-        diagram: ['PLECS', 'FMU', 'Modelica', 'Simulink'],
-        links: []
-      },
-      {
-        id: 'sebatt', status: 'sample', year: '2026', kind: 'Hackathon, team NaS',
-        tags: ['FPGA', 'Embedded'],
-        title: 'SeBatt: Secure Battery Identity Chip',
-        summary: 'A chip for EV battery packs that signs each voltage sample, so a swap station can tell whether the pack’s voltage history was edited.',
-        points: [
-          'Hackathon Deeptech 2026: Designing Chips for Real-World Impact, IoT track, ICDeC ITB Innovation Park, 21–23 October 2026. The mini proposal passed selection.',
           'Each periodic voltage sample gets a counter value that can only increase and an HMAC-SHA-256 tag, so edited, deleted, or inserted samples fail the check at the station.',
           'All IP is plain Verilog/SystemVerilog with no vendor IP or soft processor: I2C reader for an ADS1115 ADC, HMAC-SHA-256, a ring-oscillator PUF key path, and a UART link to a Python station emulator.',
           'The authentication chain passes 26 of 26 cocotb simulation tests. Bitstreams are built for a Cmod S7 and a Kria KV260.'
         ],
         specs: [['HDL', 'Verilog/SystemVerilog'], ['Crypto', 'HMAC-SHA-256'], ['Tests', '26/26 cocotb'], ['Boards', 'Cmod S7, KV260']],
         figures: [],
-        diagram: ['ADC', 'HMAC', 'PUF', 'UART'],
         links: []
       },
       {
-        id: 'logbook', status: 'sample', year: '2026', kind: 'Lab tool',
-        tags: ['Embedded'],
-        title: 'RFID Visitor Logbook for the Lab',
-        summary: 'Registered visitors tap an RFID card at the lab door instead of signing a paper guest book.',
+        id: 'fmu', status: 'progress', year: '2026', kind: 'Research grant',
+        title: 'Reusable Inverter Models Across Simulation Software',
+        formal: 'Functional Mock-up Unit (FMU) models of a three-phase inverter',
+        summary: 'Inverter models in a standard format, so a model made in one simulation program can run in another.',
+        result: 'Registered copyright in 2026. A grid-connected inverter model has been tested in both PLECS and Simulink.',
+        skills: ['PLECS', 'OpenModelica', 'MATLAB/Simulink'],
         points: [
-          'An ESP32-C3 reads the card through an MFRC522 and posts the UID over HTTPS to Google Apps Script, which matches it and logs the time in a Google Sheet.',
-          'An OLED greets the visitor by name or flags an unregistered card, with green and red LEDs, so the unit runs at the door without a PC.',
-          'Single-sided 46 × 48 mm PCB in KiCad, laid out for toner transfer, and a 3D-printed case.'
+          'Models range from an open-loop SPWM inverter to a grid-following inverter with PLL, P/Q control, and a dq current loop.',
+          'Models are exported from PLECS and OpenModelica under the FMI standard, then imported and tested in other tools.',
+          'Registered copyright, computer program: “FMU-Based Current Control System for a Three-Phase Inverter”, record 001478933 (2026), co-created, held by Universitas Gadjah Mada.'
         ],
-        specs: [['MCU', 'ESP32-C3'], ['Reader', 'MFRC522'], ['Backend', 'Google Apps Script'], ['PCB', '46 × 48 mm']],
-        figures: [
-          [IMG + 'logbook-prototype.webp', 'Breadboard prototype: ESP32-C3 SuperMini, RC522 reader, and OLED.'],
-          [IMG + 'logbook-welcome.webp', 'Welcome screen after a registered tap.']
-        ],
-        links: [['Earlier version on GitHub', 'https://github.com/Grsliy/Tapping-system-for-laboratory']]
+        specs: [['Standard', 'FMI'], ['Tools', 'PLECS, OpenModelica, Simulink'], ['Copyright', '001478933']],
+        figures: [],
+        links: []
       },
       {
-        id: 'bh', status: 'preview', year: '2026', kind: 'Lab instrument',
-        tags: ['Power electronics', 'Embedded'],
-        title: 'B-H Curve Tracer for Toroidal Cores',
-        summary: 'An instrument for measuring the hysteresis loop of inductor and transformer cores, with excitation, control, acquisition, and display in one unit.',
+        id: 'bh', status: 'progress', year: '2026', kind: 'Laboratory instrument',
+        title: 'Measuring Instrument for Magnetic Cores',
+        formal: 'B-H curve tracer for toroidal cores',
+        summary: 'A single unit that tests the magnetic cores used in inductors and transformers and plots their behavior. Currently in design.',
+        result: '',
+        skills: ['Circuit design', 'STM32', 'Python'],
         points: [
-          'Two-winding method with sine excitation up to 1 kHz and primary current up to 10 A peak.',
+          'Two-winding method with sine excitation, designed for up to 1 kHz and up to 10 A peak primary current.',
           'Excitation from a 100 kHz PWM full bridge with an LC filter, on a DC bus of up to 48 V.',
           'An STM32F401 regulates the excitation in closed loop so B stays sinusoidal at the set peak. Raw data goes over USB to Python for loop plots and core parameters.'
         ],
         specs: [['Excitation', 'up to 1 kHz'], ['Current', 'up to 10 A peak'], ['Controller', 'STM32F401']],
         figures: [],
-        diagram: ['BRIDGE', 'CORE', 'ADC', 'PC'],
         links: []
       },
       {
-        id: 'elday', status: 'production', year: '2025', kind: 'Course final project',
-        tags: ['Power electronics'],
-        title: 'Switching and SPWM Inverter Simulations',
-        summary: 'Final project for a power electronics course, covering device switching up to filtered inverter output.',
+        id: 'elday', status: 'done', year: '2025', kind: 'Course final project',
+        title: 'Inverter Circuit Simulations',
+        formal: 'Device switching and SPWM inverters',
+        summary: 'Simulations for a power electronics course, from a single transistor switching to a complete three-phase inverter with a filter.',
+        result: '',
+        skills: ['LTspice', 'PLECS'],
         points: [
           'MOSFET switching with a totem-pole gate driver in LTspice.',
           'Single-phase and three-phase SPWM inverters in PLECS, with FFT analysis and a second-order LC filter design.'
         ],
         specs: [['Tools', 'LTspice, PLECS']],
         figures: [],
-        diagram: ['GATE', 'SPWM', 'FFT', 'LC'],
         links: [['Repository', 'https://github.com/Grsliy/ELDAY_PowerElectronics_FinalProject_2025']]
       },
       {
-        id: 'book', status: 'preview', year: '2026', kind: 'Writing',
-        tags: ['Research'],
-        title: 'Inverter Textbook (Draft)',
-        summary: 'Indonesian-language undergraduate textbook “Inverter: Topology, Modulation, Modeling, and Control”. Draft in progress.',
-        points: [],
-        specs: [['Format', 'LaTeX'], ['Status', 'Draft']],
-        figures: [],
-        diagram: ['TOPOLOGY', 'PWM', 'MODEL', 'CONTROL'],
-        links: []
+        id: 'book', status: 'progress', year: '2026', kind: 'Writing',
+        title: 'Undergraduate Textbook on Inverters',
+        formal: 'Inverter: Topology, Modulation, Modeling, and Control',
+        summary: 'An Indonesian-language textbook for undergraduate students. The draft is in progress.',
+        result: '',
+        skills: ['Technical writing', 'LaTeX'],
+        points: [], specs: [], figures: [], links: []
       }
     ]
   },
 
-  characteristics: {
-    eyebrow: '05',
-    title: 'Electrical Characteristics',
-    note: 'Values measured or simulated in the projects above. Ref. points to the project.',
-    head: ['Parameter', 'Symbol', 'Conditions', 'Value', 'Unit', 'Ref.'],
-    rows: [
-      ['Filter inductance near current peak', 'L_pk', 'Saturating model, I₁ ≈ 10.75 A (ideal: 4.85 mH)', '1.85', 'mH', 'thesis'],
-      ['Low-order current THD, 2nd–50th', 'THD_LO', 'I₁ ≈ 10.75 A, ideal → saturating', '0.35 → 1.31', '%', 'thesis'],
-      ['THD reduction by closed-loop control', 'ΔTHD', 'I₁ below I_sat ≈ 9.08 A', '85–96', '%', 'thesis'],
-      ['HIL plant time step', 'h', 'Forward Euler, grid-following plant', '100', 'ns', 'hil-gfl'],
-      ['FPGA plant clock, timing met', 'f_clk', 'Nexys A7-100T', '10', 'MHz', 'hil-gfl'],
-      ['SPI link, RT Box 2 to FPGA', 'f_SPI', 'Tested on hardware', '1', 'MHz', 'hil-gfl'],
-      ['RTL simulation tests passed', '—', 'SeBatt authentication chain, cocotb', '26/26', '—', 'sebatt']
+  skills: {
+    title: 'Skills',
+    groups: [
+      ['Simulation and modeling', ['PLECS', 'LTspice', 'MATLAB/Simulink', 'OpenModelica']],
+      ['Embedded and FPGA', ['Verilog', 'AMD Vivado', 'STM32', 'ESP32', 'cocotb']],
+      ['Hardware and testing', ['KiCad PCB design', 'Oscilloscope measurement', 'Breadboard prototyping', 'PLECS RT Box']],
+      ['Programming and documentation', ['Python', 'Git and GitHub', 'LaTeX']]
     ]
   },
 
-  ordering: {
-    eyebrow: '06',
-    title: 'Ordering Information',
-    code: [['GS', 'Guntur Sulistyo'], ['2022', 'Entry year'], ['EE', 'Electrical Engineering'], ['UGM', 'Universitas Gadjah Mada']],
-    text: 'Open to internships and roles in power electronics, embedded systems, and energy.',
-    print: 'Print or save as PDF'
+  education: {
+    title: 'Education',
+    degree: 'Bachelor of Engineering (S.T.), Electrical Engineering',
+    school: 'Universitas Gadjah Mada, Yogyakarta',
+    years: '2022–2026',
+    thesis: 'Thesis: Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter. Defended in 2026.',
+    recognition: 'Recognition',
+    items: [
+      ['Registered copyright, computer program', 'FMU-Based Current Control System for a Three-Phase Inverter. Co-creator, record 001478933, held by Universitas Gadjah Mada.', '2026'],
+      ['Selected for the onsite round, Hackathon Deeptech 2026', 'Team NaS, ICDeC ITB Innovation Park.', '2026']
+    ]
   },
 
-  revisions: {
-    title: 'Revision History',
-    rows: [['2026.12', 'December 2026', 'Initial web release.']]
+  contactSection: {
+    title: 'Contact',
+    text: 'I am open to internships and roles in power electronics, embedded systems, and energy.'
+  },
+
+  // Text used only in the PDF
+  pdf: {
+    summary: 'Final-year Electrical Engineering student at Universitas Gadjah Mada and assistant at its Power Electronics Laboratory. Experienced in simulating, programming, and testing inverter systems with PLECS, LTspice, FPGA, and STM32. Open to internships and roles in power electronics, embedded systems, and energy.',
+    projects: ['thesis', 'hil-rl', 'hil-gfl', 'fmu', 'sebatt', 'logbook']
   }
 };
