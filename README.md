@@ -38,7 +38,7 @@ The before and after slider shows one phase over one 50 Hz cycle. The calculatio
 
 Edit content.js. The page and the PDF both read from it. The site block holds the headings and short texts of each section.
 
-- Email is empty, so it is hidden. Fill contact.email to show it on the page and in the PDF.
+- The email in contact.email appears on the page and in the PDF. Leave it empty to hide it.
 - Each project has a status: done, prototype, or progress. Projects with featured set to true come first in the row.
 - Each publication has a group: journal, conference, patent, copyright, book, or thesis. A tab appears once its group has an item.
 - The project list in pdf.projects sets which projects appear in the PDF and in what order.

@@ -14,7 +14,7 @@ export default {
   cv: './Asset/Guntur-Sulistyo-CV.pdf',
 
   contact: {
-    email: '',
+    email: 'guntursulistyo18@gmail.com',
     linkedin: { label: 'linkedin.com/in/guntur-sulistyo', url: 'https://www.linkedin.com/in/guntur-sulistyo' },
     github: { label: 'github.com/Grsliy', url: 'https://github.com/Grsliy' }
   },
