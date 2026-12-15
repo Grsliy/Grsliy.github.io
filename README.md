@@ -1,6 +1,6 @@
-# Guntur Sulistyo — Datasheet CV
+# Guntur Sulistyo CV
 
-Personal CV site laid out as a component datasheet. The hero is an oscilloscope showing three-phase plant currents and an SPWM trace, skills are drawn as the pins of a 14-pin chip, experience is a timing diagram, and projects are marked with datasheet status labels. The Print CV button turns the page into a three-page A4 CV.
+Personal CV site, live at [grsliy.github.io](https://grsliy.github.io/). The page covers experience, projects, skills, and education in plain language. Technical details, figures, and specifications open from each project. The same content is exported as an A4 PDF for download.
 
 Built with React 19, Framer Motion 12, and lucide-react, bundled by esbuild into static files for GitHub Pages.
 
@@ -8,32 +8,33 @@ Built with React 19, Framer Motion 12, and lucide-react, bundled by esbuild into
 
 | Path | Contents |
 |---|---|
-| [src/content.js](src/content.js) | All text: profile, skills, roles, milestones, projects, results table, contact links |
-| [src/app.jsx](src/app.jsx) | Page components, oscilloscope animation, timing diagram, project dialog |
-| [src/styles.css](src/styles.css) | Layout, colors, and the print stylesheet |
-| [Asset/img/](Asset/img/) | Portrait cut-out, project figures, favicon |
-| [scripts/build.mjs](scripts/build.mjs) | esbuild bundle into Asset/dist/ |
+| [src/content.js](src/content.js) | All text: profile, experience, projects, skills, education, contact links |
+| [src/app.jsx](src/app.jsx) | Page sections, waveform animation, project dialog, PDF layout |
+| [src/styles.css](src/styles.css) | Screen and print styles |
+| [Asset/img/](Asset/img/) | Portrait, project figures, favicon, link preview image |
+| [scripts/build.mjs](scripts/build.mjs) | Bundles the site into Asset/dist/ |
+| [scripts/pdf.mjs](scripts/pdf.mjs) | Prints the built page to Asset/Guntur-Sulistyo-CV.pdf with Chrome |
 | [.github/workflows/pages.yml](.github/workflows/pages.yml) | Build and deploy to GitHub Pages on every push to main |
 
-Asset/dist/ is generated and not committed. The package/ folder holds the original photo and is ignored by git.
+The bundle and the PDF are generated and not committed.
 
 ## Editing Content
 
-Nearly every change happens in content.js.
+Edit content.js. The page and the PDF both read from it.
 
-- Email is empty, so it is hidden. Fill contact.email to show it in the contact section and the printed CV.
-- Each project has a status: production (done and validated), sample (working prototype), or preview (in design or in progress).
-- Each row in the results table points to a project id in its last field. The Ref. button opens that project.
-- Timing events take a lane name and a [year, month] date. An event with a to date is drawn as a long pulse.
+- Email is empty, so it is hidden. Fill contact.email to show it on the page and in the PDF.
+- Each project has a status: done, prototype, or progress. Projects with featured set to true get a large card.
+- The project list in pdf.projects sets which projects appear in the PDF and in what order.
 - New images go in Asset/img/ and are referenced as IMG + 'file-name.webp'.
 
 ## Local Preview
 
-Requires Node.js 20 or later.
+Requires Node.js 20 or later, and Chrome for the PDF.
 
 ```
 npm install
 npm run build
+npm run pdf
 python -m http.server 8000
 ```
 
@@ -41,4 +42,4 @@ Then open http://localhost:8000.
 
 ## Deploy
 
-In the repository settings, set Pages → Source to GitHub Actions. Each push to main then runs [pages.yml](.github/workflows/pages.yml), which installs dependencies, builds the bundle, and publishes index.html with Asset/.
+In the repository settings, set Pages → Source to GitHub Actions. Each push to main then builds the site and the PDF and publishes them.
