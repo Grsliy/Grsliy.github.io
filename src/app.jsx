@@ -259,12 +259,12 @@ function Publications({ onProject }) {
     <Reveal className="section-heading"><div><span className="eyebrow">{P.eyebrow}</span><h2>{P.title}<span className="accent">.</span></h2></div><RailControls rail={rail} name="publications"/></Reveal>
     {tabs.length > 2 && <Reveal className="portfolio-toolbar"><Tabs id="publications" label="Publication groups" items={tabs} value={group} onChange={setGroup}/></Reveal>}
     <ol ref={rail.ref} className={rail.all ? 'publication-grid' : 'publication-grid rail'} {...rail.props}>{shown.map((p, i) => {
-      const cover = <span className="publication-cover" aria-hidden="true"><MediaImage src={p.image} alt=""/><span className="publication-kind">{p.kind}</span><span className="publication-name display">{p.cover[0]}<br/><span className="accent">{p.cover[1]}</span></span>{p.project && <span className="project-hover"><ArrowUpRight size={22}/></span>}</span>;
+      const cover = <span className={`publication-cover ${p.cover ? '' : 'original'}`} aria-hidden="true"><MediaImage src={p.image} alt=""/>{p.cover && <><span className="publication-kind">{p.kind}</span><span className="publication-name display">{p.cover[0]}<br/><span className="accent">{p.cover[1]}</span></span></>}{p.project && <span className="project-hover"><ArrowUpRight size={22}/></span>}</span>;
       const label = data.publications.copyright[p.copyright];
       return <Reveal as="li" className="publication" key={p.title} delay={i * .06}>
         {p.project ? <button onClick={() => onProject(byId(p.project))} aria-label={`${P.view}: ${p.title}`}>{cover}</button> : cover}
         {label && <p className={`publication-copyright ${p.copyright}`}><Copyright size={13} aria-hidden="true"/>{label}</p>}
-        <p className="publication-status"><span>{p.status}</span>{p.year}</p><h3>{p.title}</h3><p className="publication-text">{p.text}</p>
+        <p className="publication-status"><span>{p.status}</span>{p.cover ? p.year : `${p.kind}, ${p.year}`}</p><h3>{p.title}</h3><p className="publication-text">{p.text}</p>
       </Reveal>; })}</ol>
     <RailProgress rail={rail}/>
   </section>;

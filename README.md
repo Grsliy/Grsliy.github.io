@@ -40,7 +40,7 @@ Edit content.js. The page and the PDF both read from it. The site block holds th
 
 - The email in contact.email appears on the page and in the PDF. Leave it empty to hide it.
 - Each project has a status: done, prototype, or progress. Projects with featured set to true come first in the row.
-- Each publication has a group: journal, conference, patent, copyright, book, or thesis. A tab appears once its group has an item.
+- Each publication has a group: journal, conference, patent, copyright, book, or thesis. A tab appears once its group has an item. For a book with its own cover, set image to the cover file and leave out cover. Otherwise cover holds the two title lines drawn over the illustration.
 - The project list in pdf.projects sets which projects appear in the PDF and in what order.
 - After changing a number in figures.mjs or inverter.mjs, run npm run figures and commit the SVG files.
 - New images go in Asset/img/ and are referenced as IMG + 'file-name.webp'.
