@@ -54,7 +54,8 @@
 .rail.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .rail.dragging * { pointer-events: none; }
 .project-grid.rail > .project-card { width: 31%; }
-.publication-grid.rail > .publication { width: 22%; }
+/* Four covers fill the row */
+.publication-grid.rail > .publication { width: calc((100% - 66px) / 4); }
 .rail-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .rail-controls .icon-button:disabled { opacity: .35; cursor: default; background: none; }
 .rail-toggle { gap: 14px; margin-left: 16px; }
