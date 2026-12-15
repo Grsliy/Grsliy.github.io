@@ -132,14 +132,21 @@ function useRail(count) {
   const [pos, setPos] = useState({ left: 0, size: 1 });
   const measure = React.useCallback(() => {
     const el = ref.current; if (!el) return;
-    setPos({ left: el.scrollLeft / el.scrollWidth, size: el.clientWidth / el.scrollWidth });
+    // scrollWidth also counts cards that are still animating, so the width comes from the layout itself.
+    const first = el.firstElementChild, last = el.lastElementChild;
+    const content = first ? last.offsetLeft + last.offsetWidth - first.offsetLeft + parseFloat(getComputedStyle(el).paddingRight) : 0;
+    const width = Math.max(content, el.clientWidth);
+    setPos({ left: el.scrollLeft / width, size: el.clientWidth / width });
   }, []);
   useEffect(() => {
     if (all || !ref.current) return;
     ref.current.scrollLeft = 0; measure();
     const observer = new ResizeObserver(measure);
     observer.observe(ref.current);
-    return () => observer.disconnect();
+    // Filtered cards leave after their exit animation, so measure again once they are gone.
+    const cards = new MutationObserver(measure);
+    cards.observe(ref.current, { childList: true });
+    return () => { observer.disconnect(); cards.disconnect(); };
   }, [all, count, measure]);
   const move = direction => ref.current?.scrollBy({ left: direction * ref.current.clientWidth * 0.8, behavior: enabled ? 'smooth' : 'instant' });
   const onPointerDown = e => {
@@ -162,7 +169,7 @@ function useRail(count) {
     window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
   };
   const props = all ? {} : { onScroll: measure, onPointerDown, onDragStart: e => e.preventDefault() };
-  return { ref, all, setAll, pos, move, props, measure };
+  return { ref, all, setAll, pos, move, props };
 }
 
 function RailControls({ rail, name }) {
@@ -195,7 +202,7 @@ function Portfolio({ onProject }) {
       <Tabs id="work" label="Work categories" items={categories} value={category} onChange={setCategory}/>
       <label className="search-box"><Search size={15}/><span>{T.work.search}</span><input aria-label="Search work" type="search" placeholder={T.work.placeholder} value={query} onChange={e => setQuery(e.target.value)}/></label>
     </Reveal>
-    <motion.div ref={rail.ref} className={rail.all ? 'project-grid' : 'project-grid rail'} layout layoutScroll {...rail.props}><AnimatePresence mode="popLayout" onExitComplete={rail.measure}>{results.map((p, i) => <ProjectCard key={p.category + p.title + p.media} project={p} index={i} onOpen={onProject}/>)}</AnimatePresence></motion.div>
+    <motion.div ref={rail.ref} className={rail.all ? 'project-grid' : 'project-grid rail'} layout layoutScroll {...rail.props}><AnimatePresence mode="popLayout">{results.map((p, i) => <ProjectCard key={p.category + p.title + p.media} project={p} index={i} onOpen={onProject}/>)}</AnimatePresence></motion.div>
     <RailProgress rail={rail}/>
     {results.length === 0 && <div className="empty-state"><p>Nothing found for “{query}”.</p><button className="text-link" onClick={() => { setQuery(''); setCategory(T.work.all); }}>{T.work.reset} <X size={15}/></button></div>}
   </section>;
