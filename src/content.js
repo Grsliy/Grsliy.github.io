@@ -341,7 +341,7 @@ export default {
     about: {
       eyebrow: '03 / ABOUT',
       title: ['FROM SIMULATION', 'TO THE ', 'TEST BENCH.'],
-      text: 'I am a final-year Electrical Engineering student at Universitas Gadjah Mada and an assistant at its Power Electronics Laboratory. Most of my work is on inverters, which turn direct current into the alternating current used by the grid.',
+      text: 'I studied Electrical Engineering at Universitas Gadjah Mada, where I defended my thesis in 2026, and I am an assistant at its Power Electronics Laboratory. Most of my work is on inverters, which turn direct current into the alternating current used by the grid.',
       panelHeading: 'EDUCATION & SKILLS',
       eduLabel: 'EDUCATION',
       toolkitLabel: 'TOOLKIT',
@@ -376,7 +376,7 @@ export default {
 
   // Text used only in the PDF
   pdf: {
-    summary: 'Final-year Electrical Engineering student at Universitas Gadjah Mada and assistant at its Power Electronics Laboratory. Experienced in simulating, programming, and testing inverter systems with PLECS, LTspice, FPGA, and STM32. Open to internships and roles in power electronics, embedded systems, and energy.',
+    summary: 'Laboratory assistant at the Power Electronics Laboratory, Universitas Gadjah Mada, with a thesis on inverter current quality defended in 2026. Experienced in simulating, programming, and testing inverter systems with PLECS, LTspice, FPGA, and STM32. Open to internships and roles in power electronics, embedded systems, and energy.',
     projects: ['thesis', 'hil-rl', 'hil-gfl', 'fmu', 'sebatt', 'logbook']
   }
 };
