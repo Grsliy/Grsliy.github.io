@@ -19,48 +19,12 @@ export default {
     github: { label: 'github.com/Grsliy', url: 'https://github.com/Grsliy' }
   },
 
-  nav: [['about', 'About'], ['projects', 'Projects'], ['experience', 'Experience'], ['skills', 'Skills'], ['education', 'Education'], ['contact', 'Contact']],
-
-  hero: {
-    lead: 'I am a final-year student at Universitas Gadjah Mada and an assistant at its Power Electronics Laboratory. I design, simulate, and test the electronics and software that control power converters, the equipment that connects sources such as solar panels and batteries to the grid.',
-    cv: 'Download CV (PDF)',
-    projects: 'View projects'
-  },
-
-  // Names along the signal line, one per section, from direct to alternating current
-  stages: { about: 'DC', simulator: 'Switching', projects: 'PWM', experience: 'Filtering', contact: 'Three-phase AC' },
-  motion: { on: 'Motion on', off: 'Motion off' },
-
   glance: [
     ['Education', 'Electrical Engineering, Universitas Gadjah Mada, 2022–2026'],
     ['Current role', 'Laboratory Assistant, Power Electronics Laboratory'],
     ['Looking for', 'Internships and roles in power electronics, embedded systems, and energy'],
     ['Languages', 'Indonesian, English']
   ],
-
-  about: {
-    title: 'About',
-    text: 'Most of my work is on inverters, which turn direct current into the alternating current used by the grid. I build the computer model, write the control program, and check the result on real equipment with an oscilloscope.',
-    strengths: [
-      ['Simulation and analysis', 'I model circuits before they are built. My thesis measured how a saturating component distorts the current an inverter sends to the grid.'],
-      ['Embedded and FPGA development', 'I program microcontrollers and FPGA chips. At the lab, I build test benches that let a controller be tested before it is connected to a real inverter.'],
-      ['Prototyping and testing', 'I take devices from circuit to working prototype, including an RFID visitor logbook with its own circuit board and online record.'],
-      ['Teaching and documentation', 'I prepared quizzes and graded work as a teaching assistant, and I am drafting a university textbook on inverters.']
-    ]
-  },
-
-  simulator: {
-    title: 'Try an inverter',
-    text: 'An inverter switches direct current on and off thousands of times a second. A filter then smooths the pulses into alternating current. Move the sliders to clean up the current.',
-    frequency: 'Switching frequency',
-    filter: 'Filter size',
-    voltage: 'Inverter output voltage',
-    current: 'Current after the filter',
-    distortion: 'Current distortion',
-    good: 'Smooth enough for the grid, where 5% is a common limit.',
-    bad: 'Too rough for the grid, where 5% is a common limit.',
-    note: 'Calculated in your browser for one phase of a three-phase inverter with a 700 V supply, a 20 Ω load, and 50 Hz output.'
-  },
 
   experience: {
     title: 'Experience',
@@ -101,18 +65,13 @@ export default {
 
   projects: {
     title: 'Projects',
-    note: 'Four main projects first. Each one opens to photos, measurements, and technical details.',
     status: { done: 'Completed', prototype: 'Prototype', progress: 'In progress' },
     result: 'Result',
-    open: 'View details',
-    close: 'Close',
     technical: 'Technical details',
-    specs: 'Specifications',
-    more: 'More projects',
-    // featured projects get a full panel, the others go in the list below
+    // featured: shown first, at most three. category feeds the filter buttons. image is the card picture.
     items: [
       {
-        id: 'thesis', featured: true, status: 'done', year: '2026', kind: 'Bachelor thesis',
+        id: 'thesis', featured: true, category: 'Power Electronics', image: IMG + 'cover-thesis.svg', status: 'done', year: '2026', kind: 'Bachelor thesis',
         title: 'Current Quality of a Grid-Connected Inverter',
         formal: 'Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter',
         summary: 'Inverter filters lose effectiveness at high current, which distorts the electricity sent to the grid. I simulated the effect and measured how much a control system can correct it.',
@@ -126,20 +85,14 @@ export default {
         ],
         specs: [['Tool', 'LTspice'], ['Core', 'KS250-060A-HF'], ['THD at 10.75 A', '0.35% → 1.31%'], ['Defended', '2026']],
         figures: [
+          [IMG + 'thesis-chart.svg', 'Distortion in the current sent to the grid, without and with control.'],
           [IMG + 'thesis-thd.webp', 'Low-order THD versus injection current: open loop, closed loop, and ideal inductor.'],
           [IMG + 'thesis-saturation.webp', 'Output current with an ideal inductor and with the saturating model.']
         ],
-        // Low-order THD in percent, thesis table of open-loop and closed-loop results
-        chart: {
-          title: 'Distortion in the current sent to the grid',
-          x: 'Current (A)', y: 'Distortion (%)', limit: [9.08, 'Saturation point'],
-          series: ['Without control', 'With control'],
-          rows: [[5.32, 0.97, 0.04], [8.48, 0.78, 0.12], [10.70, 1.34, 0.22], [14.96, 2.64, 0.90], [18.31, 4.27, 1.33], [21.38, 5.42, 2.76]]
-        },
         links: []
       },
       {
-        id: 'hil-rl', featured: true, status: 'done', year: '2026', kind: 'Laboratory project', cover: IMG + 'hil-rl-bench.webp',
+        id: 'hil-rl', featured: true, category: 'FPGA', image: IMG + 'hil-rl-bench.webp', status: 'done', year: '2026', kind: 'Laboratory project',
         title: 'Real-Time Test Bench for Inverter Controllers',
         formal: 'FPGA hardware-in-the-loop (HIL) for a three-phase inverter with an RL load',
         summary: 'A low-cost bench where an FPGA chip imitates an inverter and its load in real time. The controller behaves as if it were connected to real equipment.',
@@ -148,18 +101,18 @@ export default {
         points: [
           'Plant model of a three-phase inverter with an RL load runs on a Digilent Cmod S7-25.',
           'An STM32F401 generates three SPWM signals. The FPGA computes ia, ib, and ic and sends them back over SPI, and the STM32 forwards them to a PC over UART.',
-          'The FPGA also outputs the currents as PWM through RC filters, so the waveforms can be checked directly on an oscilloscope.'
+          'The current waveforms can also be checked directly on an oscilloscope.'
         ],
         specs: [['Plant', 'Cmod S7-25 (Spartan-7)'], ['Controller', 'STM32F401'], ['Link', 'PWM lines + SPI'], ['Control', 'Open-loop SPWM']],
         figures: [
-          [IMG + 'hil-rl-scope.webp', 'Three-phase plant currents from the FPGA’s analog outputs.'],
+          [IMG + 'hil-rl-scope.webp', 'Three-phase plant currents measured on the oscilloscope.'],
           [IMG + 'hil-rl-telemetry.webp', 'The same currents received over SPI and UART, plotted against the predicted peak.'],
           [IMG + 'hil-rl-bench.webp', 'Cmod S7-25 and STM32 wired on the bench.']
         ],
         links: []
       },
       {
-        id: 'logbook', featured: true, status: 'prototype', year: '2026', kind: 'Laboratory tool',
+        id: 'logbook', featured: true, category: 'Embedded', image: IMG + 'logbook-welcome.webp', status: 'prototype', year: '2026', kind: 'Laboratory tool',
         title: 'RFID Visitor Logbook',
         formal: 'ESP32-C3 card reader with a Google Sheets record',
         summary: 'Registered visitors tap a card at the lab door instead of signing a paper guest book. Each visit is saved to an online spreadsheet.',
@@ -178,7 +131,7 @@ export default {
         links: [['Earlier version on GitHub', 'https://github.com/Grsliy/Tapping-system-for-laboratory']]
       },
       {
-        id: 'hil-gfl', featured: true, status: 'progress', year: '2026', kind: 'Laboratory team project',
+        id: 'hil-gfl', category: 'FPGA', image: IMG + 'hil-gfl-pwm.webp', status: 'progress', year: '2026', kind: 'Laboratory team project',
         title: 'Test Bench for Grid-Connected Inverters',
         formal: 'FPGA hardware-in-the-loop (HIL) for a grid-following inverter',
         summary: 'The next version of the test bench adds a simulated electricity grid, so controllers for solar and battery inverters can be tested the same way.',
@@ -195,7 +148,7 @@ export default {
         links: []
       },
       {
-        id: 'sebatt', status: 'prototype', year: '2026', kind: 'Hackathon team project',
+        id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project',
         title: 'SeBatt: Tamper Detection for EV Batteries',
         formal: 'Secure battery identity chip, Hackathon Deeptech 2026, IoT track',
         summary: 'A chip design that signs each battery reading, so a battery swap station can tell whether the record was edited.',
@@ -211,7 +164,7 @@ export default {
         links: []
       },
       {
-        id: 'fmu', status: 'progress', year: '2026', kind: 'Research grant',
+        id: 'fmu', category: 'Power Electronics', image: IMG + 'cover-fmu.svg', status: 'progress', year: '2026', kind: 'Research grant',
         title: 'Reusable Inverter Models Across Simulation Software',
         formal: 'Functional Mock-up Unit (FMU) models of a three-phase inverter',
         summary: 'Inverter models in a standard format, so a model made in one simulation program can run in another.',
@@ -227,7 +180,7 @@ export default {
         links: []
       },
       {
-        id: 'bh', status: 'progress', year: '2026', kind: 'Laboratory instrument',
+        id: 'bh', category: 'Power Electronics', image: IMG + 'cover-bh.svg', status: 'progress', year: '2026', kind: 'Laboratory instrument',
         title: 'Measuring Instrument for Magnetic Cores',
         formal: 'B-H curve tracer for toroidal cores',
         summary: 'A single unit that tests the magnetic cores used in inductors and transformers and plots their behavior. Currently in design.',
@@ -243,7 +196,7 @@ export default {
         links: []
       },
       {
-        id: 'elday', status: 'done', year: '2025', kind: 'Course final project',
+        id: 'elday', category: 'Power Electronics', image: IMG + 'cover-spwm.svg', status: 'done', year: '2025', kind: 'Course final project',
         title: 'Inverter Circuit Simulations',
         formal: 'Device switching and SPWM inverters',
         summary: 'Simulations for a power electronics course, from a single transistor switching to a complete three-phase inverter with a filter.',
@@ -256,16 +209,47 @@ export default {
         specs: [['Tools', 'LTspice, PLECS']],
         figures: [],
         links: [['Repository', 'https://github.com/Grsliy/ELDAY_PowerElectronics_FinalProject_2025']]
-      },
-      {
-        id: 'book', status: 'progress', year: '2026', kind: 'Writing',
-        title: 'Undergraduate Textbook on Inverters',
-        formal: 'Inverter: Topology, Modulation, Modeling, and Control',
-        summary: 'An Indonesian-language textbook for undergraduate students. The draft is in progress.',
-        result: '',
-        skills: ['Technical writing', 'LaTeX'],
-        points: [], specs: [], figures: [], links: []
       }
+    ]
+  },
+
+  // group: one of the ids in groups. The page shows a tab for each group that has at least one item, in this order.
+  // project: id of the project that opens on click. Leave it out when there is none.
+  // copyright: registered, process, or planned. Use registered only when the certificate has been issued.
+  // Patent: until the application is filed, show only the general title and the status. Do not describe the invention.
+  // pdf: one-line note for the PDF. Without it the item is left out there, as the thesis is already under Education.
+  publications: {
+    title: 'Publications and Writing',
+    all: 'All',
+    groups: [['journal', 'Journal'], ['conference', 'Conference'], ['patent', 'Patent'], ['copyright', 'Copyright'], ['book', 'Books'], ['thesis', 'Thesis']],
+    copyright: { registered: 'Registered copyright', process: 'Copyright in process', planned: 'Copyright planned' },
+    items: [
+      { group: 'thesis', kind: 'Bachelor thesis', status: 'Defended', year: '2026', cover: ['FILTER', 'SATURATION'], image: IMG + 'pub-thesis.svg', project: 'thesis',
+        title: 'Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter',
+        text: 'Universitas Gadjah Mada.' },
+      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'registered', year: '2026', cover: ['CURRENT', 'CONTROL'], image: IMG + 'pub-current.svg', project: 'fmu',
+        title: 'FMU-Based Current Control System for a Three-Phase Inverter',
+        text: 'Co-author. Steps from an OpenModelica model to an FMU that runs in other simulation software. Copyright record 001478933. In Indonesian.',
+        pdf: 'Guidebook in Indonesian, co-author. Registered copyright, record 001478933.' },
+      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'process', year: '2026', cover: ['VOLTAGE', 'CONTROL'], image: IMG + 'pub-voltage.svg', project: 'fmu',
+        title: 'FMU-Based Voltage Control System for a Three-Phase Inverter',
+        text: 'Co-author. The second guide, for an inverter that sets its own voltage. In Indonesian.',
+        pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' },
+      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'process', year: '2026', cover: ['CORDIC', 'ON FPGA'], image: IMG + 'pub-cordic.svg', project: 'hil-gfl',
+        title: 'Implementation of CORDIC and the Clarke-Park Transformation on FPGA with Verilog',
+        text: 'Co-author. Computing sine, cosine, and coordinate transforms for inverter control, tested on a Cmod S7-25 board. In Indonesian.',
+        pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' },
+      { group: 'copyright', kind: 'Guidebook', status: 'Draft in progress', copyright: 'planned', year: '2026', cover: ['INVERTER', 'MODEL'], image: IMG + 'pub-model.svg', project: 'hil-gfl',
+        title: 'FPGA-Based Discrete Model of a Grid-Connected Inverter for Testing STM32 Control Systems',
+        text: 'Co-author. Building an inverter and grid model in Verilog to test control firmware. In Indonesian.',
+        pdf: 'Guidebook in Indonesian, co-author. Draft in progress.' },
+      { group: 'patent', kind: 'Simplified patent', status: 'In preparation', year: '2026', cover: ['HIL', 'SYSTEM'], image: IMG + 'pub-patent.svg',
+        title: 'Hardware-in-the-Loop Simulation System for Grid-Following Inverters',
+        text: 'Not filed yet. Details will follow after the application is filed.' },
+      { group: 'book', kind: 'Textbook', status: 'Draft in progress', year: '2026', cover: ['INVERTER', 'TEXTBOOK'], image: IMG + 'pub-textbook.svg',
+        title: 'Inverter: Topology, Modulation, Modeling, and Control',
+        text: 'For undergraduate students. In Indonesian.',
+        pdf: 'Undergraduate textbook in Indonesian. Draft in progress.' }
     ]
   },
 
@@ -292,9 +276,102 @@ export default {
     ]
   },
 
-  contactSection: {
-    title: 'Contact',
-    text: 'I am open to internships and roles in power electronics, embedded systems, and energy.'
+  // Text of the web page. The sections above feed both the page and the PDF.
+  site: {
+    motionKey: 'gs-motion',
+    wordmark: 'GUNTUR',
+    homeAria: 'Guntur Sulistyo, home',
+    nav: [['portfolio', 'Work'], ['publications', 'Publications'], ['awards', 'Recognition'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']],
+    home: 'Home',
+    letsTalk: 'Let’s talk',
+    fallback: { mark: 'G.', text: 'Preview not available' },
+
+    hero: {
+      topline: ['GUNTUR SULISTYO', 'POWER ELECTRONICS · FPGA · EMBEDDED'],
+      status: 'LABORATORY ASSISTANT · UGM',
+      title: 'PORTFOLIO',
+      hello: 'Hello, I’m',
+      name: 'GUNTUR',
+      roleLines: ['ELECTRICAL', 'ENGINEERING'],
+      description: 'I design, simulate, and test the electronics and software that control power converters.',
+      cta: 'See my work',
+      location: 'YOGYAKARTA, INDONESIA',
+      manifesto: ['Simulate it. Build it.', 'Measure it.'],
+      stats: { projects: ['SELECTED', 'PROJECTS'], roles: ['WORK & LAB', 'ROLES'], recognition: 'RECOGNITIONS' },
+      cv: 'DOWNLOAD CV',
+      reel: ['VIEW THESIS PROJECT', 'GRID INVERTER'],
+      scroll: 'SCROLL TO DISCOVER',
+      edition: 'SELECTED WORK / 2025–2026'
+    },
+
+    rail: { all: 'SHOW ALL', slide: 'SLIDE VIEW' },
+
+    work: {
+      eyebrow: '01 / SELECTED WORK',
+      title: 'PROJECTS',
+      all: 'All', search: 'Search', placeholder: 'Keyword…', reset: 'Reset search',
+      types: { set: 'IMAGE SET', diagram: 'DIAGRAM', image: 'PHOTO' }
+    },
+
+    awards: {
+      eyebrow: 'RECOGNITION',
+      title: ['THE WORK.', 'THE RECOGNITION.'],
+      label: 'RECOGNITIONS',
+      text: 'A registered copyright from a university research grant, and a place in the onsite round of a chip design hackathon.',
+      button: 'VIEW THE PROJECT',
+      listHead: ['SELECTED RECOGNITION', '2026'],
+      rows: [
+        { title: 'Registered copyright', event: 'FMU-Based Current Control System for a Three-Phase Inverter. Co-creator, record 001478933.', year: '2026', project: 'fmu' },
+        { title: 'Selected for the onsite round', event: 'Hackathon Deeptech 2026, ICDeC ITB Innovation Park. Team NaS.', year: '2026', project: 'sebatt' }
+      ]
+    },
+
+    breakdown: {
+      eyebrow: 'A LOOK INSIDE AN INVERTER',
+      title: ['FROM PULSES.', 'TO POWER.'],
+      text: 'An inverter switches direct current on and off thousands of times a second. A filter turns those pulses into the smooth current used by the grid.',
+      credit: ['Calculated for one phase and one 50 Hz cycle', '700 V supply · 3 kHz switching · 10 mH filter'],
+      before: ['BEFORE THE FILTER', IMG + 'inverter-voltage.svg', 'Inverter output voltage, a train of narrow pulses'],
+      after: ['AFTER THE FILTER', IMG + 'inverter-current.svg', 'Filtered current, close to a smooth sine wave'],
+      caption: ['DRAG TO COMPARE', 'DRAG / SCROLL']
+    },
+
+    publications: { eyebrow: '02 / PUBLICATIONS', title: 'PUBLICATIONS & WRITING', view: 'View the project' },
+
+    about: {
+      eyebrow: '03 / ABOUT',
+      title: ['FROM SIMULATION', 'TO THE ', 'TEST BENCH.'],
+      text: 'I am a final-year Electrical Engineering student at Universitas Gadjah Mada and an assistant at its Power Electronics Laboratory. Most of my work is on inverters, which turn direct current into the alternating current used by the grid.',
+      panelHeading: 'EDUCATION & SKILLS',
+      eduLabel: 'EDUCATION',
+      toolkitLabel: 'TOOLKIT',
+      processHeading: 'FROM MODEL TO MEASUREMENT',
+      process: [
+        ['01', 'MODEL', 'Build the circuit and its control in PLECS or LTspice.'],
+        ['02', 'VERIFY', 'Write a Python reference model and compare the results with it.'],
+        ['03', 'PROGRAM', 'Write Verilog for the FPGA and firmware for the STM32.'],
+        ['04', 'TEST', 'Measure the signals on the bench with an oscilloscope.'],
+        ['05', 'DOCUMENT', 'Record the method and results so others can repeat the work.']
+      ],
+      quote: { lines: ['Simulate it first,', 'then build it,'], em: ['then check it', 'on the scope.'], sign: 'Guntur', bottom: ['LET’S BUILD', 'THE NEXT CONVERTER.'] }
+    },
+
+    journey: {
+      eyebrow: '04 / EXPERIENCE',
+      title: 'WORK, LAB & TEAMS',
+      resume: 'DOWNLOAD CV',
+      milestonesEyebrow: 'A FEW MILESTONES',
+      milestonesTitle: ['FROM THE LAB.', 'TO THE BENCH.'],
+      milestones: [['Thesis defended', '2026', 'thesis'], ['First HIL test bench validated', '2026', 'hil-rl'], ['RFID logbook prototype', '2026', 'logbook']]
+    },
+
+    contact: {
+      eyebrow: '05 / CONTACT',
+      title: ['LET’S WORK', 'TOGETHER'],
+      text: 'I am open to internships and roles in power electronics, embedded systems, and energy.',
+      ctaEmail: 'SEND AN EMAIL', ctaLinkedin: 'MESSAGE ME ON LINKEDIN',
+      card: { top: ['GUNTUR', 'THESIS / LTSPICE'], title: ['GRID-CONNECTED', 'INVERTER.'], caption: 'OPEN THE THESIS PROJECT.' }
+    }
   },
 
   // Text used only in the PDF
