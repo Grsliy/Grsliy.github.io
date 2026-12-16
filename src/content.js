@@ -250,9 +250,9 @@ export default {
   skills: {
     title: 'Skills',
     groups: [
-      ['Simulation and modeling', ['PLECS', 'LTspice', 'MATLAB/Simulink', 'OpenModelica']],
+      ['Simulation and modeling', ['PLECS', 'LTspice', 'MATLAB/Simulink', 'OpenModelica', 'FMI/FMU co-simulation']],
       ['Embedded and FPGA', ['Verilog', 'AMD Vivado', 'STM32', 'ESP32', 'cocotb']],
-      ['Hardware and testing', ['KiCad PCB design', 'Oscilloscope measurement', 'Breadboard prototyping', 'PLECS RT Box']],
+      ['Hardware and testing', ['KiCad PCB design', 'PLECS RT Box', 'Hardware-in-the-loop (HIL)']],
       ['Programming and documentation', ['Python', 'Git and GitHub', 'LaTeX']]
     ]
   },
