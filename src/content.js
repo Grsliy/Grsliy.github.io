@@ -7,7 +7,7 @@ const IMG = './Asset/img/';
 
 export default {
   name: 'Guntur Sulistyo',
-  headline: 'Electrical Engineering, focused on power electronics and embedded systems',
+  headline: 'Electrical Engineering, focused on FPGA, embedded systems, and power electronics',
   location: 'Yogyakarta, Indonesia',
   portrait: IMG + 'portrait.webp',
   portraitAlt: 'Guntur Sulistyo in a white shirt and grey plaid vest',
@@ -22,7 +22,7 @@ export default {
   glance: [
     ['Education', 'Electrical Engineering, Universitas Gadjah Mada, 2022–2026'],
     ['Current role', 'Laboratory Assistant, Power Electronics Laboratory'],
-    ['Looking for', 'Internships and roles in power electronics, embedded systems, and energy'],
+    ['Looking for', 'Roles in FPGA and embedded systems, power electronics, and energy'],
     ['Languages', 'Indonesian, English']
   ],
 
@@ -287,7 +287,7 @@ export default {
       hello: 'Hello, I’m',
       name: 'GUNTUR',
       roleLines: ['ELECTRICAL', 'ENGINEERING'],
-      description: 'I design, simulate, and test the electronics and software that control power converters.',
+      description: 'I work on FPGAs, microcontrollers, and power electronics, mostly for inverter control.',
       cta: 'See my work',
       location: 'YOGYAKARTA, INDONESIA',
       manifesto: ['Simulate it. Build it.', 'Measure it.'],
@@ -373,7 +373,7 @@ export default {
     contact: {
       eyebrow: '05 / CONTACT',
       title: ['LET’S WORK', 'TOGETHER'],
-      text: 'I am open to internships and roles in power electronics, embedded systems, and energy.',
+      text: 'I am open to roles in FPGA and embedded systems, power electronics, and energy.',
       ctaEmail: 'SEND AN EMAIL', ctaLinkedin: 'MESSAGE ME ON LINKEDIN',
       card: { project: 'hil-rl', top: ['GUNTUR', 'FPGA / STM32'], title: ['REAL-TIME', 'TEST BENCH.'], caption: 'OPEN THE TEST BENCH PROJECT.', aria: 'Open the test bench project' }
     }
@@ -381,7 +381,7 @@ export default {
 
   // Text used only in the PDF
   pdf: {
-    summary: 'Laboratory assistant at the Power Electronics Laboratory, Universitas Gadjah Mada, with a thesis on inverter current quality defended in 2026. Experienced in simulating, programming, and testing inverter systems with PLECS, LTspice, FPGA, and STM32. Open to internships and roles in power electronics, embedded systems, and energy.',
+    summary: 'Laboratory assistant at the Power Electronics Laboratory, Universitas Gadjah Mada, with a thesis on inverter current quality defended in 2026. Experienced in FPGA design, STM32 firmware, and inverter simulation with PLECS and LTspice. Open to roles in FPGA and embedded systems, power electronics, and energy.',
     projects: ['thesis', 'hil-rl', 'hil-gfl', 'fmu', 'sebatt', 'logbook']
   }
 };
