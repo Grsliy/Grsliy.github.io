@@ -350,12 +350,12 @@ export default {
       panelHeading: 'EDUCATION & SKILLS',
       eduLabel: 'EDUCATION',
       toolkitLabel: 'TOOLKIT',
-      processHeading: 'FROM MODEL TO MEASUREMENT',
+      processHeading: 'FROM PROBLEM TO MEASUREMENT',
       process: [
-        ['01', 'MODEL', 'Build the circuit and its control in PLECS or LTspice.'],
-        ['02', 'VERIFY', 'Write a Python reference model and compare the results with it.'],
-        ['03', 'PROGRAM', 'Write Verilog for the FPGA and firmware for the STM32.'],
-        ['04', 'TEST', 'Measure the signals on the bench with an oscilloscope.'],
+        ['01', 'DEFINE', 'Start from a real need, such as testing control code without risking a real inverter.'],
+        ['02', 'MODEL', 'Simulate the candidate designs and choose the one that meets the target.'],
+        ['03', 'BUILD', 'Turn the chosen design into HDL, microcontroller firmware, or a circuit board.'],
+        ['04', 'TEST', 'Measure the real signals and check them against the simulation and hand calculations.'],
         ['05', 'DOCUMENT', 'Record the method and results so others can repeat the work.']
       ],
       quote: { lines: ['Simulate it first,', 'then build it,'], em: ['then check it', 'on the scope.'], sign: 'Guntur', bottom: ['LET’S BUILD', 'THE NEXT CONVERTER.'] }
