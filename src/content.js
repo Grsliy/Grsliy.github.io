@@ -55,10 +55,10 @@ export default {
         points: ['Prepared quizzes and answer keys, and graded homework and quizzes for one class.']
       },
       {
-        title: 'Hackathon Participant, Team NaS',
+        title: 'Team Lead, Team NaS',
         place: 'Hackathon Deeptech 2026, ICDeC ITB Innovation Park',
         when: 'October 2026',
-        points: ['Our proposal was selected for the onsite round, where the team built a chip design that detects tampered battery records.']
+        points: ['Led the team. Our proposal was selected for the onsite round, where we built a chip design that detects tampered battery records.']
       }
     ]
   },
@@ -131,7 +131,7 @@ export default {
         links: [['Earlier version on GitHub', 'https://github.com/Grsliy/Tapping-system-for-laboratory']]
       },
       {
-        id: 'hil-gfl', category: 'FPGA', image: IMG + 'hil-gfl-pwm.webp', status: 'progress', year: '2026', kind: 'Laboratory team project',
+        id: 'hil-gfl', category: 'FPGA', image: IMG + 'hil-gfl-pwm.webp', status: 'progress', year: '2026', kind: 'Laboratory team project, project assistant',
         title: 'Test Bench for Grid-Connected Inverters',
         formal: 'FPGA hardware-in-the-loop (HIL) for a grid-following inverter',
         summary: 'The next version of the test bench adds a simulated electricity grid, so controllers for solar and battery inverters can be tested the same way.',
@@ -143,12 +143,12 @@ export default {
           'The SPI link between a PLECS RT Box 2 and the FPGA is tested on hardware at 1 MHz.',
           'Control runs on an STM32 NUCLEO-G474RE and is added step by step. A PLECS model serves as the reference for final results.'
         ],
-        specs: [['Plant', 'Nexys A7-100T'], ['Controller', 'NUCLEO-G474RE'], ['Step', '100 ns'], ['Clock', '10 MHz']],
+        specs: [['My role', 'Project assistant'], ['Plant', 'Nexys A7-100T'], ['Controller', 'NUCLEO-G474RE'], ['Step', '100 ns'], ['Clock', '10 MHz']],
         figures: [[IMG + 'hil-gfl-pwm.webp', 'PWM with deadtime, measured on the oscilloscope.']],
         links: []
       },
       {
-        id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project',
+        id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project, team lead',
         title: 'SeBatt: Tamper Detection for EV Batteries',
         formal: 'Secure battery identity chip, Hackathon Deeptech 2026, IoT track',
         summary: 'A chip design that signs each battery reading, so a battery swap station can tell whether the record was edited.',
@@ -159,7 +159,7 @@ export default {
           'All IP is plain Verilog/SystemVerilog with no vendor IP or soft processor: I2C reader for an ADS1115 ADC, HMAC-SHA-256, a ring-oscillator PUF key path, and a UART link to a Python station emulator.',
           'The authentication chain passes 26 of 26 cocotb simulation tests. Bitstreams are built for a Cmod S7 and a Kria KV260.'
         ],
-        specs: [['HDL', 'Verilog/SystemVerilog'], ['Crypto', 'HMAC-SHA-256'], ['Tests', '26/26 cocotb'], ['Boards', 'Cmod S7, KV260']],
+        specs: [['My role', 'Team lead'], ['HDL', 'Verilog/SystemVerilog'], ['Crypto', 'HMAC-SHA-256'], ['Tests', '26/26 cocotb'], ['Boards', 'Cmod S7, KV260']],
         figures: [],
         links: []
       },
@@ -175,7 +175,7 @@ export default {
           'Models are exported from PLECS and OpenModelica under the FMI standard, then imported and tested in other tools.',
           'Registered copyright, computer program: “FMU-Based Current Control System for a Three-Phase Inverter”, record 001478933 (2026), co-created, held by Universitas Gadjah Mada.'
         ],
-        specs: [['Standard', 'FMI'], ['Tools', 'PLECS, OpenModelica, Simulink'], ['Copyright', '001478933']],
+        specs: [['My role', 'Research contributor'], ['Standard', 'FMI'], ['Tools', 'PLECS, OpenModelica, Simulink'], ['Copyright', '001478933']],
         figures: [],
         links: []
       },
