@@ -164,19 +164,24 @@ export default {
         links: []
       },
       {
-        id: 'fmu', category: 'Power Electronics', image: IMG + 'cover-fmu.svg', status: 'progress', year: '2026', kind: 'Research grant',
+        id: 'fmu', category: 'Power Electronics', image: IMG + 'fmu-gfl-circuit.webp', status: 'progress', year: '2026', kind: 'Research grant',
         title: 'Reusable Inverter Models Across Simulation Software',
         formal: 'Functional Mock-up Unit (FMU) models of a three-phase inverter',
         summary: 'Inverter models in a standard format, so a model made in one simulation program can run in another.',
-        result: 'Registered copyright in 2026. A grid-connected inverter model has been tested in both PLECS and Simulink.',
+        result: 'Seven FMUs from three inverter models were tested in PLECS and MATLAB/Simulink. Registered copyright in 2026.',
         skills: ['PLECS', 'OpenModelica', 'MATLAB/Simulink'],
         points: [
-          'Models range from an open-loop SPWM inverter to a grid-following inverter with PLL, P/Q control, and a dq current loop.',
+          'Three inverter models: an open-loop SPWM inverter, a grid-following inverter with PLL and a dq current loop, and a grid-forming inverter with a voltage loop around the current loop.',
+          'The control is exported without the power circuit, so the same control FMU can drive an inverter built in another program.',
           'Models are exported from PLECS and OpenModelica under the FMI standard, then imported and tested in other tools.',
           'Registered copyright, computer program: “FMU-Based Current Control System for a Three-Phase Inverter”, record 001478933 (2026), co-created, held by Universitas Gadjah Mada.'
         ],
         specs: [['My role', 'Research contributor'], ['Standard', 'FMI'], ['Tools', 'PLECS, OpenModelica, Simulink'], ['Copyright', '001478933']],
-        figures: [],
+        figures: [
+          [IMG + 'fmu-gfl-circuit.webp', 'Grid-following control FMU from OpenModelica, connected to an inverter and grid built in PLECS.'],
+          [IMG + 'fmu-gfl-result.webp', 'Grid voltage (top) and inverter current (bottom) in PLECS. The current reaches its 10 A reference within the first cycle.'],
+          [IMG + 'fmu-simulink.webp', 'Three-phase current of the simple inverter FMU in MATLAB/Simulink, with the same 5 A peak as the native PLECS model.']
+        ],
         links: []
       },
       {

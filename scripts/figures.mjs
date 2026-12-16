@@ -66,12 +66,6 @@ const poly = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.
 const box = (x, y, w, h, label, { c = INK, fill = 'none', tc = INK, size = 40 } = {}) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${c}" stroke-width="4"/>` + text(x + w / 2, y + h / 2 + size * 0.35, label, size, tc, 'text-anchor="middle" font-weight="700"');
 const arrow = (x1, y1, x2, y2, c = MUTED) => { const a = Math.atan2(y2 - y1, x2 - x1), p = r => `${(x2 - 24 * Math.cos(a + r)).toFixed(1)} ${(y2 - 24 * Math.sin(a + r)).toFixed(1)}`; return path(`M${x1} ${y1}L${x2} ${y2}M${p(0.5)}L${x2} ${y2}L${p(-0.5)}`, c, 5); };
 
-// One model exported as an FMU and used in other tools
-await save('cover-fmu.svg', svg(1440, 900, grid(1440, 900, 90)
-  + box(110, 230, 340, 150, 'PLECS') + box(110, 520, 340, 150, 'OpenModelica') + box(590, 360, 260, 180, 'FMU', { c: RED, fill: RED, size: 64 })
-  + box(990, 230, 340, 150, 'Simulink') + box(990, 520, 340, 150, 'PLECS')
-  + arrow(450, 305, 582, 410) + arrow(450, 595, 582, 490) + arrow(850, 410, 982, 305) + arrow(850, 490, 982, 595)));
-
 // Signed samples: an edited sample fails the check
 {
   let b = grid(1440, 900, 90);
