@@ -303,10 +303,16 @@ export default {
         title: 'FMU-Based Voltage Control System for a Three-Phase Inverter',
         text: 'Co-author. The second guide, for an inverter that sets its own voltage. In Indonesian.',
         pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' },
-      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'process', year: '2026', image: IMG + 'book-cordic.webp', project: 'hil-gfl',
+      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'process', year: '2026', image: IMG + 'book-cordic.webp', project: 'cordic',
         title: 'Implementation of CORDIC and the Clarke-Park Transformation on FPGA with Verilog',
         text: 'Co-author. Computing sine, cosine, and coordinate transforms for inverter control, tested on a Cmod S7-25 board. In Indonesian.',
-        pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' }
+        pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' },
+      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript in progress', copyright: 'planned', year: '2026', cover: ['FPGA', 'PLANT MODEL'], image: IMG + 'pub-model.svg', project: 'hil-gfl',
+        title: 'FPGA-Based Discrete Model of a Grid-Connected Inverter for Testing STM32 Control Systems',
+        text: 'Second author. In Indonesian.' },
+      { group: 'book', kind: 'Textbook', status: 'Draft', year: '2026', cover: ['INVERTER', 'TEXTBOOK'], image: IMG + 'pub-textbook.svg',
+        title: 'Inverter: Topology, Modulation, Modeling, and Control',
+        text: 'In Indonesian.' }
     ]
   },
 
