@@ -18,7 +18,8 @@ const archive = data.projects.items.map(p => {
 });
 const byId = id => archive.find(p => p.id === id);
 const experiences = data.experience.roles;
-const guidebooks = data.publications.items.filter(p => p.kind === 'Guidebook');
+// Only finished manuscripts count in the hero.
+const guidebooks = data.publications.items.filter(p => p.kind === 'Guidebook' && p.status === 'Manuscript complete');
 
 const MotionContext = createContext(true);
 const EASE = [0.22, 1, 0.36, 1];
