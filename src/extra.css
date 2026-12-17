@@ -210,3 +210,7 @@ html[data-motion="off"] .rail .project-open, html[data-motion="off"] .rail .publ
 .copy-email:hover { color: var(--ink); }
 .copy-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid #6b1b24; border-radius: 50%; color: var(--red); }
 .copy-pulse { position: absolute; inset: -1px; border: 1px solid var(--red); border-radius: 50%; pointer-events: none; }
+
+/* Pressing a control answers at once, before anything it starts has finished. */
+:is(.outline-button, .icon-button, .text-link, .filters button, .copy-email, .motion-toggle, .exploded-actions button):active { transform: scale(.96); }
+.icon-button, .outline-button, .filters button { transition: background .2s, border-color .25s, color .2s, transform .12s; }
