@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext, createContext } from 'react';
 import { createRoot } from 'react-dom/client';
-import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion, useMotionValueEvent } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, MapPin, Linkedin, Github, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, Copyright, LayoutGrid, GalleryHorizontal } from 'lucide-react';
+import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion, useMotionValueEvent, useVelocity } from 'framer-motion';
+import { ArrowUpRight, ArrowDown, ArrowRight, X, Menu, Mail, MapPin, Linkedin, Github, Download, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, Copyright, LayoutGrid, GalleryHorizontal } from 'lucide-react';
 import data from './content.js';
 import './styles.css';
 import './extra.css';
@@ -61,6 +61,20 @@ function Magnetic({ children, className = '', ...props }) {
   }} onPointerLeave={() => { x.set(0); y.set(0); }} {...props}>{children}</motion.a>;
 }
 
+// One icon fades and blurs into the next, so a state change reads as the same control.
+function SwapIcon({ id, children }) {
+  return <AnimatePresence mode="popLayout" initial={false}><motion.span key={id} className="swap-icon" initial={{ opacity: 0, scale: 0.5, filter: 'blur(4px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 0.5, filter: 'blur(4px)' }} transition={{ duration: 0.2 }}>{children}</motion.span></AnimatePresence>;
+}
+
+// On/off switch. The knob stretches while it travels and settles round.
+function Switch({ on }) {
+  const reduced = useReducedMotion();
+  const x = useSpring(on ? 12 : 0, { stiffness: 700, damping: 32 });
+  useEffect(() => { if (reduced) x.jump(on ? 12 : 0); else x.set(on ? 12 : 0); }, [on, reduced, x]);
+  const scaleX = useTransform(useVelocity(x), [-500, 0, 500], [1.6, 1, 1.6]);
+  return <span className={`switch ${on ? 'on' : ''}`} aria-hidden="true"><motion.i style={{ x, scaleX }}/></span>;
+}
+
 function Header({ enabled, onToggle }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
@@ -83,8 +97,9 @@ function Header({ enabled, onToggle }) {
   return <header className="site-header">
     <a className="wordmark" href="#home" aria-label={T.homeAria}>{T.wordmark}<span>.</span></a>
     <nav className="desktop-nav" aria-label="Main navigation">{T.nav.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>{label}</a>)}</nav>
-    <div className="header-actions"><button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Pause animation' : 'Turn animation on'} aria-pressed={!enabled}>{enabled ? <Pause size={13} /> : <Play size={13} />}<span>Motion {enabled ? 'on' : 'off'}</span></button><a className="header-contact" href="#contact">{T.letsTalk} <ArrowUpRight size={16} /></a><button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button></div>
-    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>{[['home', T.home], ...T.nav].map(([id, label], i) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></a>)}</motion.nav>}</AnimatePresence>
+    <div className="header-actions"><button className="motion-toggle" onClick={onToggle} aria-label={enabled ? 'Pause animation' : 'Turn animation on'} aria-pressed={!enabled}><Switch on={enabled}/><span>Motion {enabled ? 'on' : 'off'}</span></button><Magnetic className="header-contact" href="#contact">{T.letsTalk} <ArrowUpRight size={16} /></Magnetic><button className="menu-toggle icon-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}><SwapIcon id={open ? 'close' : 'open'}>{open ? <X /> : <Menu />}</SwapIcon></button></div>
+    {/* The menu grows out of the button that opened it, at the top right. */}
+    <AnimatePresence>{open && <motion.nav id="mobile-menu" className="mobile-menu" aria-label="Mobile navigation" style={{ transformOrigin: 'calc(100% - 42px) -20px' }} initial={{ opacity: 0, scale: 0.9, y: -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: -6 }} transition={{ duration: 0.28, ease: EASE }}>{[['home', T.home], ...T.nav].map(([id, label], i) => <motion.a key={id} href={`#${id}`} onClick={() => setOpen(false)} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.04 + i * 0.035, ease: EASE }}><span>0{i + 1}</span>{label}<ArrowUpRight size={18} /></motion.a>)}</motion.nav>}</AnimatePresence>
   </header>;
 }
 
