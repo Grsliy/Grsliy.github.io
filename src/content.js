@@ -115,7 +115,7 @@ export default {
         result: 'With the FPGA inverter model, the current loop held 9.98 A for a 10 A reference, 0.8° from the grid voltage.',
         skills: ['STM32 (C)', 'Current control', 'MCUViewer'],
         points: [
-          'Built about 20 small test projects in sequence: PWM, SPWM, ADC, SPI, DAC, abc-dq transforms, PLL, and the current loop. SPWM, transforms, PI, PLL, and current control live in one shared library.',
+          'Built about 20 small test projects in sequence, from PWM and SPWM through SPI and abc-dq transforms to the PLL and the current loop. SPWM, transforms, PI, PLL, and current control live in one shared library.',
           'An SRF-PLL locks to the grid voltage that the FPGA sends over SPI. Measured: v_d 311.0 V and v_q 0.04 V, for 311 V and 0 V expected.',
           'The dq current loop has a PI controller on each axis, ωL decoupling, and grid-voltage feedforward, tuned for a 200 Hz bandwidth with 68° phase margin.',
           'Against a PLECS RT Box model, the PLL replaced the RT Box angle without changing the current step: 10.07 A in both cases, with rise times of 3.18 and 3.22 ms.'
@@ -131,7 +131,7 @@ export default {
         id: 'cordic', category: 'FPGA', image: IMG + 'cordic-rtbox-cmod.webp', status: 'done', year: '2026', kind: 'Laboratory project',
         title: 'Sine and Coordinate Transforms on FPGA',
         formal: 'CORDIC sine and cosine with Clarke-Park transforms in Verilog, tested on a Cmod S7-25 with a PLECS RT Box 2',
-        summary: 'Inverter control needs sine and cosine of the grid angle at every control step. These Verilog modules compute them, and the conversion to rotating coordinates, on an FPGA in a few clock cycles.',
+        summary: 'Inverter control needs sine and cosine of the grid angle at every control step. These Verilog modules compute them on an FPGA in a few clock cycles, together with the conversion to rotating coordinates.',
         result: 'On hardware, v_d and v_q from the FPGA stayed within 0.047 V of the PLECS reference, three least significant bits.',
         skills: ['Verilog', 'Fixed-point design', 'PLECS RT Box'],
         points: [
