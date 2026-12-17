@@ -171,17 +171,34 @@ function useRail(count) {
     return () => { observer.disconnect(); cards.disconnect(); };
   }, [all, count, measure]);
   const move = direction => ref.current?.scrollBy({ left: direction * ref.current.clientWidth * 0.8, behavior: enabled ? 'smooth' : 'instant' });
+  // Cards lean against the scroll direction, more when it moves faster, and stand up again when it stops.
+  const last = useRef({ left: 0, time: 0, timer: 0 });
+  const onScroll = () => {
+    measure();
+    const el = ref.current, l = last.current, now = performance.now();
+    if (enabled && now - l.time < 100) {
+      const speed = (el.scrollLeft - l.left) / Math.max(now - l.time, 1);
+      el.style.setProperty('--tilt', `${Math.max(-4, Math.min(4, -speed * 1.6)).toFixed(2)}deg`);
+      clearTimeout(l.timer); l.timer = setTimeout(() => el.style.setProperty('--tilt', '0deg'), 90);
+    }
+    l.left = el.scrollLeft; l.time = now;
+  };
   const onPointerDown = e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    const el = ref.current, startX = e.clientX, startLeft = el.scrollLeft;
+    const el = ref.current, startX = e.clientX, startLeft = el.scrollLeft, max = el.scrollWidth - el.clientWidth;
     let dragged = false;
     const onMove = ev => {
       if (!dragged && Math.abs(ev.clientX - startX) < 6) return;
-      dragged = true; el.classList.add('dragging'); el.scrollLeft = startLeft - (ev.clientX - startX);
+      dragged = true; el.classList.add('dragging');
+      const target = startLeft - (ev.clientX - startX);
+      el.scrollLeft = target;
+      // Past either end the row follows the mouse with resistance, then springs back on release.
+      const over = target < 0 ? -target : target > max ? max - target : 0;
+      if (enabled) el.style.setProperty('--band', `${Math.sign(over) * Math.pow(Math.abs(over), 0.72)}px`);
     };
     const onUp = () => {
       window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', onUp); window.removeEventListener('pointercancel', onUp);
-      el.classList.remove('dragging');
+      el.classList.remove('dragging'); el.style.setProperty('--band', '0px');
       if (!dragged) return;
       // A drag that ends on a card must not open it
       const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
@@ -190,7 +207,7 @@ function useRail(count) {
     };
     window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', onUp); window.addEventListener('pointercancel', onUp);
   };
-  const props = all ? {} : { onScroll: measure, onPointerDown, onDragStart: e => e.preventDefault() };
+  const props = all ? {} : { onScroll, onPointerDown, onDragStart: e => e.preventDefault() };
   return { ref, all, setAll, pos, move, props };
 }
 

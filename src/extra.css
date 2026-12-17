@@ -180,3 +180,16 @@
 /* Section titles rise from behind a mask. */
 .mask-text { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .mask-text > span { display: inline-block; }
+
+/* Hovering a card dims the others in the same row or grid. */
+@media (hover: hover) {
+  .project-grid .project-card, .publication-grid .publication { transition: filter .35s; }
+  .project-grid:has(.project-card:hover) .project-card:not(:hover),
+  .publication-grid:has(.publication > button:hover) .publication:not(:has(> button:hover)) { filter: brightness(.5) saturate(.6); }
+}
+
+/* Sliding rows: rubber band past the ends and a lean that follows the scroll speed. */
+.rail > * { translate: var(--band, 0px) 0; }
+.rail:not(.dragging) > * { transition: translate .55s cubic-bezier(.3, 1.5, .5, 1); }
+.rail .project-open, .rail .publication-cover { transform: skewX(var(--tilt, 0deg)); transition: transform .3s ease-out, border-color .3s; }
+html[data-motion="off"] .rail .project-open, html[data-motion="off"] .rail .publication-cover { transform: none; }
