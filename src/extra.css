@@ -181,6 +181,12 @@
 .mask-text { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .mask-text > span { display: inline-block; }
 
+/* Picture placeholder: a soft sweep shows while the image loads and the picture covers it. */
+.media-image::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, #ffffff0c 50%, transparent 70%) 0 0 / 220% 100%; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.media-image.loading::before { opacity: 1; animation: media-sweep 1.4s linear infinite; }
+@keyframes media-sweep { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+html[data-motion="off"] .media-image.loading::before { animation: none; }
+
 /* Hovering a card dims the others in the same row or grid. */
 @media (hover: hover) {
   .project-grid .project-card, .publication-grid .publication { transition: filter .35s; }
