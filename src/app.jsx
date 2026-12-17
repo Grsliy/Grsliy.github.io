@@ -81,6 +81,36 @@ function Switch({ on }) {
   return <span className={`switch ${on ? 'on' : ''}`} aria-hidden="true"><motion.i style={{ x, scaleX }}/></span>;
 }
 
+// Downloads the CV with fetch so the link can fill as the file arrives. Falls back to the plain link.
+function CvLink({ className = '', children, ...props }) {
+  const [progress, setProgress] = useState(null);
+  const onClick = async e => {
+    if (!window.ReadableStream || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (progress !== null) return;
+    setProgress(0.04);
+    try {
+      const res = await fetch(data.cv);
+      if (!res.ok || !res.body) throw new Error(res.status);
+      const total = Number(res.headers.get('content-length')) || 0, reader = res.body.getReader(), chunks = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        setProgress(total ? Math.min(0.97, got / total) : Math.min(0.9, 0.04 + got / 400000));
+      }
+      setProgress(1);
+      const url = URL.createObjectURL(new Blob(chunks, { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = data.cv.split('/').pop(); document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch { window.location.href = data.cv; }
+    setTimeout(() => setProgress(null), 800);
+  };
+  return <a className={`cv-link ${progress === null ? '' : 'loading'} ${className}`} href={data.cv} download onClick={onClick} style={{ '--progress': progress ?? 0 }} {...props}>{children}</a>;
+}
+
 function Header({ enabled, onToggle }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('home');
@@ -129,7 +159,7 @@ function Hero({ onProject }) {
     </motion.div>
     <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
       <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>{H.manifesto[0]}<br />{H.manifesto[1]}</p></div>
-      <div className="hero-stats"><div><span className="display">{archive.length}</span><p>{H.stats.projects[0]}<br/>{H.stats.projects[1]}</p></div><div><span className="display">{experiences.length}</span><p>{H.stats.roles[0]}<br/>{H.stats.roles[1]}</p></div><div className="hero-award-stat"><span className="display">{guidebooks.length}</span><a href="#publications">{H.stats.guidebooks}<ArrowUpRight size={12}/></a></div><a href={data.cv} download aria-label={H.cv}><Download size={16}/><span>{H.cv}</span></a></div>
+      <div className="hero-stats"><div><span className="display">{archive.length}</span><p>{H.stats.projects[0]}<br/>{H.stats.projects[1]}</p></div><div><span className="display">{experiences.length}</span><p>{H.stats.roles[0]}<br/>{H.stats.roles[1]}</p></div><div className="hero-award-stat"><span className="display">{guidebooks.length}</span><a href="#publications">{H.stats.guidebooks}<ArrowUpRight size={12}/></a></div><CvLink aria-label={H.cv}><Download size={16}/><span>{H.cv}</span></CvLink></div>
     </motion.div>
     <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(byId('thesis'))}><span className="play-circle"><ArrowUpRight size={12} /></span>{H.reel[0]}<span className="muted">{H.reel[1]}</span></button><span className="hero-scroll">{H.scroll} <ArrowDown size={13}/></span><span className="edition">{H.edition}</span></div>
   </section>;
@@ -340,7 +370,7 @@ function About() {
 function Journey({ onProject }) {
   const [open, setOpen] = useState(0);
   return <section id="experience" className="journey section-wrap">
-    <Reveal className="section-heading"><div><span className="eyebrow">{T.journey.eyebrow}</span><h2><MaskText>{T.journey.title}<span className="accent">.</span></MaskText></h2></div><a className="text-link" href={data.cv} download>{T.journey.resume}<Download size={16}/></a></Reveal>
+    <Reveal className="section-heading"><div><span className="eyebrow">{T.journey.eyebrow}</span><h2><MaskText>{T.journey.title}<span className="accent">.</span></MaskText></h2></div><CvLink className="text-link">{T.journey.resume}<Download size={16}/></CvLink></Reveal>
     <div className="journey-grid"><div className="experience-list">{experiences.map((job, i) => <Reveal className={`experience-row ${open === i ? 'is-open' : ''}`} key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="experience-date">{job.when}</span><span><h3>{job.title}</h3><span className="experience-place">{job.place}</span></span>{open === i ? <Minus size={18}/> : <Plus size={18}/>}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{job.points.join(' ')}</p></motion.div>}</AnimatePresence></Reveal>)}</div>
     <Reveal className="awards-panel"><p className="eyebrow">{T.journey.milestonesEyebrow}</p><h3 className="display">{T.journey.milestonesTitle[0]}<br/><span className="accent">{T.journey.milestonesTitle[1]}</span></h3><div className="award-list">{T.journey.milestones.map(([title, year, id], i) => <button key={title} onClick={() => onProject(byId(id))}><span>{String(i + 1).padStart(2, '0')}</span><span>{title}<small>{year}</small></span><ArrowUpRight size={19}/></button>)}</div></Reveal></div>
   </section>;
@@ -351,7 +381,7 @@ function Contact({ onProject }) {
   const external = { target: '_blank', rel: 'noopener noreferrer' };
   return <section id="contact" className="contact section-wrap">
     <div className="contact-grid"><Reveal className="contact-intro"><span className="eyebrow">{C.eyebrow}</span><h2 className="display">{C.title[0]}<br/>{C.title[1]}<span className="accent">.</span></h2><p>{C.text}</p>{email ? <Magnetic href={`mailto:${email}`} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21}/></span>{C.ctaEmail}</Magnetic> : <Magnetic href={linkedin.url} {...external} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21}/></span>{C.ctaLinkedin}</Magnetic>}</Reveal>
-    <Reveal className="contact-links" delay={0.1}>{email && <a href={`mailto:${email}`}><Mail/><span><small>EMAIL</small>{email}</span><ArrowUpRight size={16}/></a>}<a href={linkedin.url} {...external}><Linkedin/><span><small>LINKEDIN</small>{linkedin.label.replace('linkedin.com', '')}</span><ArrowUpRight size={16}/></a><a href={github.url} {...external}><Github/><span><small>GITHUB</small>{github.label}</span><ArrowUpRight size={16}/></a><a href={data.cv} download><Download/><span><small>CV</small>PDF, two pages</span><ArrowDown size={16}/></a><div><MapPin/><span><small>BASED IN</small>{data.location}</span></div></Reveal>
+    <Reveal className="contact-links" delay={0.1}>{email && <a href={`mailto:${email}`}><Mail/><span><small>EMAIL</small>{email}</span><ArrowUpRight size={16}/></a>}<a href={linkedin.url} {...external}><Linkedin/><span><small>LINKEDIN</small>{linkedin.label.replace('linkedin.com', '')}</span><ArrowUpRight size={16}/></a><a href={github.url} {...external}><Github/><span><small>GITHUB</small>{github.label}</span><ArrowUpRight size={16}/></a><CvLink><Download/><span><small>CV</small>PDF, two pages</span><ArrowDown size={16}/></CvLink><div><MapPin/><span><small>BASED IN</small>{data.location}</span></div></Reveal>
     <Reveal className="contact-reel" delay={0.2}><button onClick={() => onProject(byId(C.card.project))} aria-label={C.card.aria}><div className="reel-screen"><span className="reel-screen-top">{C.card.top[0]}<span>{C.card.top[1]}</span></span><MediaImage src={byId(C.card.project).image} alt=""/><span className="reel-screen-title display">{C.card.title[0]}<br/><span>{C.card.title[1]}</span></span><span className="play-circle"><ArrowUpRight size={18}/></span></div><span className="reel-caption">{C.card.caption}</span></button></Reveal></div>
   </section>;
 }

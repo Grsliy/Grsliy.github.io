@@ -193,3 +193,8 @@
 .rail:not(.dragging) > * { transition: translate .55s cubic-bezier(.3, 1.5, .5, 1); }
 .rail .project-open, .rail .publication-cover { transform: skewX(var(--tilt, 0deg)); transition: transform .3s ease-out, border-color .3s; }
 html[data-motion="off"] .rail .project-open, html[data-motion="off"] .rail .publication-cover { transform: none; }
+
+/* CV links fill from left to right while the file downloads. */
+.cv-link { position: relative; }
+.cv-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform: scaleX(var(--progress, 0)); transform-origin: left; opacity: 0; transition: transform .2s, opacity .4s; }
+.cv-link.loading::after { opacity: 1; }
