@@ -82,7 +82,7 @@ export default {
           'An STM32F401 generates three SPWM signals. The FPGA computes ia, ib, and ic and sends them back over SPI, and the STM32 forwards them to a PC over UART.',
           'The current waveforms can also be checked directly on an oscilloscope.'
         ],
-        specs: [['Plant', 'Cmod S7-25 (Spartan-7)'], ['Controller', 'STM32F401'], ['Link', 'PWM lines + SPI'], ['Control', 'Open-loop SPWM']],
+        specs: [['My role', 'Designed, built, and tested it'], ['Plant', 'Cmod S7-25 (Spartan-7)'], ['Controller', 'STM32F401'], ['Link', 'PWM lines + SPI'], ['Control', 'Open-loop SPWM']],
         figures: [
           [IMG + 'hil-rl-scope.webp', 'Three-phase plant currents measured on the oscilloscope.'],
           [IMG + 'hil-rl-telemetry.webp', 'The same currents received over SPI and UART, plotted against the predicted peak.'],
@@ -204,7 +204,7 @@ export default {
           'At about 10.75 A fundamental, the inductance near the current peak drops from 4.85 mH to about 1.85 mH, and low-order current THD rises from 0.35% to 1.31%, led by the fifth harmonic.',
           'Closed-loop control cuts low-order THD by 85–96% while the current stays below the saturation current (about 9.08 A). The reduction falls to about 49% at 21.38 A.'
         ],
-        specs: [['Tool', 'LTspice'], ['Core', 'KS250-060A-HF'], ['THD at 10.75 A', '0.35% → 1.31%'], ['Defended', '2026']],
+        specs: [['My role', 'Author'], ['Tool', 'LTspice'], ['Core', 'KS250-060A-HF'], ['THD at 10.75 A', '0.35% → 1.31%'], ['Defended', '2026']],
         figures: [
           [IMG + 'thesis-chart.svg', 'Distortion in the current sent to the grid, without and with control.'],
           [IMG + 'thesis-thd.webp', 'Low-order THD versus injection current: open loop, closed loop, and ideal inductor.'],
@@ -224,7 +224,7 @@ export default {
           'An OLED greets the visitor by name or flags an unregistered card, with green and red LEDs.',
           'Single-sided 46 × 48 mm PCB in KiCad, laid out for toner transfer, and a 3D-printed case.'
         ],
-        specs: [['MCU', 'ESP32-C3'], ['Reader', 'MFRC522'], ['Backend', 'Google Apps Script'], ['PCB', '46 × 48 mm']],
+        specs: [['My role', 'Designed and built it'], ['MCU', 'ESP32-C3'], ['Reader', 'MFRC522'], ['Backend', 'Google Apps Script'], ['PCB', '46 × 48 mm']],
         figures: [
           [IMG + 'logbook-welcome.webp', 'Welcome screen after a registered tap.'],
           [IMG + 'logbook-prototype.webp', 'Breadboard prototype: ESP32-C3 SuperMini, RC522 reader, and OLED.']
@@ -259,7 +259,7 @@ export default {
           'Excitation from a 100 kHz PWM full bridge with an LC filter, on a DC bus of up to 48 V.',
           'An STM32F401 regulates the excitation in closed loop so B stays sinusoidal at the set peak. Raw data goes over USB to Python for loop plots and core parameters.'
         ],
-        specs: [['Excitation', 'up to 1 kHz'], ['Current', 'up to 10 A peak'], ['Controller', 'STM32F401']],
+        specs: [['My role', 'Designing it'], ['Excitation', 'up to 1 kHz'], ['Current', 'up to 10 A peak'], ['Controller', 'STM32F401']],
         figures: [],
         links: []
       },
@@ -274,7 +274,7 @@ export default {
           'MOSFET switching with a totem-pole gate driver in LTspice.',
           'Single-phase and three-phase SPWM inverters in PLECS, with FFT analysis and a second-order LC filter design.'
         ],
-        specs: [['Tools', 'LTspice, PLECS']],
+        specs: [['My role', 'Built the simulations'], ['Tools', 'LTspice, PLECS']],
         figures: [],
         links: [['Repository', 'https://github.com/Grsliy/ELDAY_PowerElectronics_FinalProject_2025']]
       }
