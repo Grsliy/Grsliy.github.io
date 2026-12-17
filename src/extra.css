@@ -198,3 +198,9 @@ html[data-motion="off"] .rail .project-open, html[data-motion="off"] .rail .publ
 .cv-link { position: relative; }
 .cv-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--red); transform: scaleX(var(--progress, 0)); transform-origin: left; opacity: 0; transition: transform .2s, opacity .4s; }
 .cv-link.loading::after { opacity: 1; }
+
+/* Copy email: the icon swaps to a check and a ring pulses out once. */
+.copy-email { display: flex; width: fit-content; align-items: center; gap: 12px; min-height: 44px; margin-top: 10px; font-size: 11px; color: var(--muted); transition: color .2s; }
+.copy-email:hover { color: var(--ink); }
+.copy-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid #6b1b24; border-radius: 50%; color: var(--red); }
+.copy-pulse { position: absolute; inset: -1px; border: 1px solid var(--red); border-radius: 50%; pointer-events: none; }

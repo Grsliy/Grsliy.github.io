@@ -428,7 +428,7 @@ export default {
       eyebrow: '05 / CONTACT',
       title: ['LET’S WORK', 'TOGETHER'],
       text: 'I am open to roles in FPGA and embedded systems, power electronics, and energy.',
-      ctaEmail: 'SEND AN EMAIL', ctaLinkedin: 'MESSAGE ME ON LINKEDIN',
+      ctaEmail: 'SEND AN EMAIL', ctaLinkedin: 'MESSAGE ME ON LINKEDIN', copy: 'COPY EMAIL ADDRESS', copied: 'COPIED TO CLIPBOARD',
       card: { project: 'hil-rl', top: ['GUNTUR', 'FPGA / STM32'], title: ['REAL-TIME', 'TEST BENCH.'], caption: 'OPEN THE TEST BENCH PROJECT.', aria: 'Open the test bench project' }
     }
   },

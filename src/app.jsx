@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext, createContext } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion, useMotionValueEvent, useVelocity } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, X, Menu, Mail, MapPin, Linkedin, Github, Download, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, Copyright, LayoutGrid, GalleryHorizontal } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ArrowRight, X, Menu, Mail, MapPin, Linkedin, Github, Download, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink, Copyright, LayoutGrid, GalleryHorizontal, Copy, Check } from 'lucide-react';
 import data from './content.js';
 import './styles.css';
 import './extra.css';
@@ -109,6 +109,24 @@ function CvLink({ className = '', children, ...props }) {
     setTimeout(() => setProgress(null), 800);
   };
   return <a className={`cv-link ${progress === null ? '' : 'loading'} ${className}`} href={data.cv} download onClick={onClick} style={{ '--progress': progress ?? 0 }} {...props}>{children}</a>;
+}
+
+function CopyEmail() {
+  const C = T.contact;
+  const [copied, setCopied] = useState(false);
+  const [pulse, setPulse] = useState(0);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(email); }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = email; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    setCopied(true); setPulse(n => n + 1);
+    clearTimeout(timer.current); timer.current = setTimeout(() => setCopied(false), 2200);
+  };
+  return <button className="copy-email" onClick={copy}><span className="copy-icon"><SwapIcon id={copied ? 'check' : 'copy'}>{copied ? <Check size={16}/> : <Copy size={16}/>}</SwapIcon>{pulse > 0 && <motion.span key={pulse} className="copy-pulse" initial={{ scale: 1, opacity: 0.7 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ duration: 0.65, ease: 'easeOut' }}/>}</span><span aria-live="polite">{copied ? C.copied : C.copy}</span></button>;
 }
 
 function Header({ enabled, onToggle }) {
@@ -380,7 +398,7 @@ function Contact({ onProject }) {
   const C = T.contact;
   const external = { target: '_blank', rel: 'noopener noreferrer' };
   return <section id="contact" className="contact section-wrap">
-    <div className="contact-grid"><Reveal className="contact-intro"><span className="eyebrow">{C.eyebrow}</span><h2 className="display">{C.title[0]}<br/>{C.title[1]}<span className="accent">.</span></h2><p>{C.text}</p>{email ? <Magnetic href={`mailto:${email}`} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21}/></span>{C.ctaEmail}</Magnetic> : <Magnetic href={linkedin.url} {...external} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21}/></span>{C.ctaLinkedin}</Magnetic>}</Reveal>
+    <div className="contact-grid"><Reveal className="contact-intro"><span className="eyebrow">{C.eyebrow}</span><h2 className="display">{C.title[0]}<br/>{C.title[1]}<span className="accent">.</span></h2><p>{C.text}</p>{email ? <Magnetic href={`mailto:${email}`} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21}/></span>{C.ctaEmail}</Magnetic> : <Magnetic href={linkedin.url} {...external} className="contact-cta"><span className="round-arrow"><ArrowUpRight size={21}/></span>{C.ctaLinkedin}</Magnetic>}{email && <CopyEmail/>}</Reveal>
     <Reveal className="contact-links" delay={0.1}>{email && <a href={`mailto:${email}`}><Mail/><span><small>EMAIL</small>{email}</span><ArrowUpRight size={16}/></a>}<a href={linkedin.url} {...external}><Linkedin/><span><small>LINKEDIN</small>{linkedin.label.replace('linkedin.com', '')}</span><ArrowUpRight size={16}/></a><a href={github.url} {...external}><Github/><span><small>GITHUB</small>{github.label}</span><ArrowUpRight size={16}/></a><CvLink><Download/><span><small>CV</small>PDF, two pages</span><ArrowDown size={16}/></CvLink><div><MapPin/><span><small>BASED IN</small>{data.location}</span></div></Reveal>
     <Reveal className="contact-reel" delay={0.2}><button onClick={() => onProject(byId(C.card.project))} aria-label={C.card.aria}><div className="reel-screen"><span className="reel-screen-top">{C.card.top[0]}<span>{C.card.top[1]}</span></span><MediaImage src={byId(C.card.project).image} alt=""/><span className="reel-screen-title display">{C.card.title[0]}<br/><span>{C.card.title[1]}</span></span><span className="play-circle"><ArrowUpRight size={18}/></span></div><span className="reel-caption">{C.card.caption}</span></button></Reveal></div>
   </section>;
