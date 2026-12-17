@@ -356,7 +356,7 @@ function Contact({ onProject }) {
   </section>;
 }
 
-function ProjectDialog({ project, onClose }) {
+function ProjectDialog({ project, origin, onClose }) {
   const ref = useRef(null);
   const [shot, setShot] = useState(0);
   const enabled = useContext(MotionContext);
@@ -380,8 +380,10 @@ function ProjectDialog({ project, onClose }) {
     return () => { document.body.style.overflow = old; window.removeEventListener('keydown', listener); previous?.focus(); };
   }, [onClose]);
   const change = d => setShot((shot + d + shots.length) % shots.length);
+  // The dialog grows out of the card or link that opened it. A keyboard press has no point, so it opens in place.
+  const from = origin ? { x: (origin.x - window.innerWidth / 2) * 0.7, y: (origin.y - window.innerHeight / 2) * 0.7, scale: 0.5, opacity: 0 } : { y: 45, scale: 0.97 };
   return <motion.div className="dialog-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-    <motion.div ref={ref} className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabIndex="-1" initial={enabled ? { y: 45, scale: 0.97 } : false} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>
+    <motion.div ref={ref} className="project-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabIndex="-1" initial={enabled ? from : false} animate={{ x: 0, y: 0, scale: 1, opacity: 1 }} exit={origin ? { ...from, opacity: 0, transition: { duration: 0.25, ease: EASE } } : { y: 20, opacity: 0 }} transition={{ duration: 0.45, ease: EASE }}>
       <div className="dialog-heading"><span className="eyebrow">{project.category} / {project.year} / {data.projects.status[project.status]}</span><button onClick={onClose} className="icon-button" aria-label="Close"><X/></button></div>
       <div className="dialog-media still"><MediaImage src={current.image} alt={current.caption || `Diagram for ${project.title}`} priority/></div>
       {(shots.length > 1 || current.caption) && <div className="render-controls"><span className="shot-caption">{current.caption}</span>{shots.length > 1 && <div className="shot-controls"><button className="icon-button" aria-label="Previous image" onClick={() => change(-1)}><ChevronLeft/></button><span>IMAGE {shot + 1} / {shots.length}</span><button className="icon-button" aria-label="Next image" onClick={() => change(1)}><ChevronRight/></button></div>}</div>}
@@ -425,6 +427,19 @@ function App() {
   useEffect(() => { document.documentElement.dataset.motion = enabled ? 'on' : 'off'; }, [enabled]);
   const toggle = () => { setMotionOn(!motionOn); try { localStorage.setItem(T.motionKey, motionOn ? 'off' : 'on'); } catch {} };
   const close = React.useCallback(() => setProject(null), []);
+  // Where the last click landed, so the dialog can open from there.
+  const click = useRef(null);
+  useEffect(() => {
+    const note = e => { click.current = e.detail ? { x: e.clientX, y: e.clientY, time: performance.now() } : null; };
+    window.addEventListener('click', note, { capture: true });
+    return () => window.removeEventListener('click', note, { capture: true });
+  }, []);
+  const [origin, setOrigin] = useState(null);
+  const openProject = React.useCallback(p => {
+    const c = click.current;
+    setOrigin(c && performance.now() - c.time < 500 ? c : null);
+    setProject(p);
+  }, []);
   return <MotionContext.Provider value={enabled}>
     <MotionConfig reducedMotion={enabled ? 'user' : 'always'} transition={{ ease: EASE }}>
       <div className="site">
@@ -432,13 +447,13 @@ function App() {
       <motion.div className="reading-progress" style={{ scaleX: enabled ? progress : scrollYProgress }}/>
       <Header enabled={enabled} onToggle={toggle}/>
       <main>
-        <Hero onProject={setProject}/>
-        <Portfolio onProject={setProject}/>
-        <Publications onProject={setProject}/>
-        <Exploded onProject={setProject}/>
+        <Hero onProject={openProject}/>
+        <Portfolio onProject={openProject}/>
+        <Publications onProject={openProject}/>
+        <Exploded onProject={openProject}/>
         <About/>
-        <Journey onProject={setProject}/>
-        <Contact onProject={setProject}/>
+        <Journey onProject={openProject}/>
+        <Contact onProject={openProject}/>
       </main>
       <footer className="footer">
         <a className="wordmark" href="#home">{T.wordmark}<span>.</span></a>
@@ -449,7 +464,7 @@ function App() {
           <a href="#home" aria-label="Back to top"><ArrowUpRight size={18}/></a>
         </div>
       </footer>
-      <AnimatePresence>{project && <ProjectDialog key={project.id} project={project} onClose={close}/>}</AnimatePresence>
+      <AnimatePresence>{project && <ProjectDialog key={project.id} project={project} origin={origin} onClose={close}/>}</AnimatePresence>
       </div>
       <PrintCV/>
     </MotionConfig>
