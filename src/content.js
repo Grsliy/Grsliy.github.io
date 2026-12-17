@@ -68,31 +68,10 @@ export default {
     status: { done: 'Completed', prototype: 'Prototype', progress: 'In progress' },
     result: 'Result',
     technical: 'Technical details',
-    // featured: shown first, at most three. category feeds the filter buttons. image is the card picture.
+    // Cards appear in this order. category feeds the filter buttons. image is the card picture.
     items: [
       {
-        id: 'thesis', featured: true, category: 'Power Electronics', image: IMG + 'cover-thesis.svg', status: 'done', year: '2026', kind: 'Bachelor thesis',
-        title: 'Current Quality of a Grid-Connected Inverter',
-        formal: 'Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter',
-        summary: 'Inverter filters lose effectiveness at high current, which distorts the electricity sent to the grid. I simulated the effect and measured how much a control system can correct it.',
-        result: 'In simulation, current control cut low-order distortion by 85 to 96% while the current stayed below the saturation point.',
-        skills: ['LTspice', 'Circuit modeling', 'Data analysis'],
-        points: [
-          'Modeled a sendust powder-core inductor (KS250-060A-HF) as a nonlinear element in LTspice, using the flux-linkage versus current curve from its datasheet.',
-          'Compared it with an ideal inductor across injection current and DC-link voltage, in open loop and with closed-loop current control.',
-          'At about 10.75 A fundamental, the inductance near the current peak drops from 4.85 mH to about 1.85 mH, and low-order current THD rises from 0.35% to 1.31%, led by the fifth harmonic.',
-          'Closed-loop control cuts low-order THD by 85–96% while the current stays below the saturation current (about 9.08 A). The reduction falls to about 49% at 21.38 A.'
-        ],
-        specs: [['Tool', 'LTspice'], ['Core', 'KS250-060A-HF'], ['THD at 10.75 A', '0.35% → 1.31%'], ['Defended', '2026']],
-        figures: [
-          [IMG + 'thesis-chart.svg', 'Distortion in the current sent to the grid, without and with control.'],
-          [IMG + 'thesis-thd.webp', 'Low-order THD versus injection current: open loop, closed loop, and ideal inductor.'],
-          [IMG + 'thesis-saturation.webp', 'Output current with an ideal inductor and with the saturating model.']
-        ],
-        links: []
-      },
-      {
-        id: 'hil-rl', featured: true, category: 'FPGA', image: IMG + 'hil-rl-bench.webp', status: 'done', year: '2026', kind: 'Laboratory project',
+        id: 'hil-rl', category: 'FPGA', image: IMG + 'hil-rl-bench.webp', status: 'done', year: '2026', kind: 'Laboratory project',
         title: 'Real-Time Test Bench for Inverter Controllers',
         formal: 'FPGA hardware-in-the-loop (HIL) for a three-phase inverter with an RL load',
         summary: 'A low-cost bench where an FPGA chip imitates an inverter and its load in real time. The controller behaves as if it were connected to real equipment.',
@@ -112,25 +91,6 @@ export default {
         links: []
       },
       {
-        id: 'logbook', featured: true, category: 'Embedded', image: IMG + 'logbook-welcome.webp', status: 'prototype', year: '2026', kind: 'Laboratory tool',
-        title: 'RFID Visitor Logbook',
-        formal: 'ESP32-C3 card reader with a Google Sheets record',
-        summary: 'Registered visitors tap a card at the lab door instead of signing a paper guest book. Each visit is saved to an online spreadsheet.',
-        result: 'The prototype reads cards, greets visitors by name, and records visits without a computer at the door.',
-        skills: ['ESP32', 'PCB design (KiCad)', 'Google Apps Script'],
-        points: [
-          'An ESP32-C3 reads the card through an MFRC522 and posts the UID over HTTPS to Google Apps Script, which matches it and logs the time in a Google Sheet.',
-          'An OLED greets the visitor by name or flags an unregistered card, with green and red LEDs.',
-          'Single-sided 46 × 48 mm PCB in KiCad, laid out for toner transfer, and a 3D-printed case.'
-        ],
-        specs: [['MCU', 'ESP32-C3'], ['Reader', 'MFRC522'], ['Backend', 'Google Apps Script'], ['PCB', '46 × 48 mm']],
-        figures: [
-          [IMG + 'logbook-welcome.webp', 'Welcome screen after a registered tap.'],
-          [IMG + 'logbook-prototype.webp', 'Breadboard prototype: ESP32-C3 SuperMini, RC522 reader, and OLED.']
-        ],
-        links: [['Earlier version on GitHub', 'https://github.com/Grsliy/Tapping-system-for-laboratory']]
-      },
-      {
         id: 'hil-gfl', category: 'FPGA', image: IMG + 'hil-gfl-pwm.webp', status: 'progress', year: '2026', kind: 'Laboratory team project, project assistant',
         title: 'Test Bench for Grid-Connected Inverters',
         formal: 'FPGA hardware-in-the-loop (HIL) for a grid-following inverter',
@@ -148,19 +108,66 @@ export default {
         links: []
       },
       {
-        id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project, team lead',
-        title: 'SeBatt: Tamper Detection for EV Batteries',
-        formal: 'Secure battery identity chip, Hackathon Deeptech 2026, IoT track',
-        summary: 'A chip design that signs each battery reading, so a battery swap station can tell whether the record was edited.',
-        result: 'All 26 simulation tests of the authentication chain passed.',
-        skills: ['Verilog', 'Hardware security', 'Python'],
+        id: 'firmware', category: 'Embedded', image: IMG + 'firmware-current-loop.webp', status: 'progress', year: '2026', kind: 'Laboratory team project, project assistant',
+        title: 'STM32 Control Firmware for the Test Bench',
+        formal: 'PLL and dq current control on an STM32 NUCLEO-G474RE, tested against an FPGA inverter model',
+        summary: 'An inverter that feeds the grid has to follow the grid voltage and deliver the current it is asked for. This firmware does both, and it is tested against the FPGA model of an inverter instead of real power hardware.',
+        result: 'With the FPGA inverter model, the current loop held 9.98 A for a 10 A reference, 0.8° from the grid voltage.',
+        skills: ['STM32 (C)', 'Current control', 'MCUViewer'],
         points: [
-          'Each periodic voltage sample gets a counter value that can only increase and an HMAC-SHA-256 tag, so edited, deleted, or inserted samples fail the check at the station.',
-          'All IP is plain Verilog/SystemVerilog with no vendor IP or soft processor: I2C reader for an ADS1115 ADC, HMAC-SHA-256, a ring-oscillator PUF key path, and a UART link to a Python station emulator.',
-          'The authentication chain passes 26 of 26 cocotb simulation tests. Bitstreams are built for a Cmod S7 and a Kria KV260.'
+          'Built about 20 small test projects in sequence: PWM, SPWM, ADC, SPI, DAC, abc-dq transforms, PLL, and the current loop. SPWM, transforms, PI, PLL, and current control live in one shared library.',
+          'An SRF-PLL locks to the grid voltage that the FPGA sends over SPI. Measured: v_d 311.0 V and v_q 0.04 V, for 311 V and 0 V expected.',
+          'The dq current loop has a PI controller on each axis, ωL decoupling, and grid-voltage feedforward, tuned for a 200 Hz bandwidth with 68° phase margin.',
+          'Against a PLECS RT Box model, the PLL replaced the RT Box angle without changing the current step: 10.07 A in both cases, with rise times of 3.18 and 3.22 ms.'
         ],
-        specs: [['My role', 'Team lead'], ['HDL', 'Verilog/SystemVerilog'], ['Crypto', 'HMAC-SHA-256'], ['Tests', '26/26 cocotb'], ['Boards', 'Cmod S7, KV260']],
-        figures: [],
+        specs: [['My role', 'Wrote and tested the firmware'], ['Board', 'NUCLEO-G474RE'], ['Switching', '10 kHz, 1 µs deadtime'], ['Link to FPGA', 'SPI'], ['Monitoring', 'MCUViewer']],
+        figures: [
+          [IMG + 'firmware-current-loop.webp', 'MCUViewer during the current-loop test with the FPGA model. The table shows i_d near its 10 A reference, and the plot shows grid voltage v_ga with phase current i_a.'],
+          [IMG + 'firmware-pll.webp', 'MCUViewer with the PLL locked: v_pd at 311.0 V and v_pq near zero, with the grid voltages and currents from the FPGA.']
+        ],
+        links: []
+      },
+      {
+        id: 'cordic', category: 'FPGA', image: IMG + 'cordic-rtbox-cmod.webp', status: 'done', year: '2026', kind: 'Laboratory project',
+        title: 'Sine and Coordinate Transforms on FPGA',
+        formal: 'CORDIC sine and cosine with Clarke-Park transforms in Verilog, tested on a Cmod S7-25 with a PLECS RT Box 2',
+        summary: 'Inverter control needs sine and cosine of the grid angle at every control step. These Verilog modules compute them, and the conversion to rotating coordinates, on an FPGA in a few clock cycles.',
+        result: 'On hardware, v_d and v_q from the FPGA stayed within 0.047 V of the PLECS reference, three least significant bits.',
+        skills: ['Verilog', 'Fixed-point design', 'PLECS RT Box'],
+        points: [
+          'Modules: sincos with a 15-stage CORDIC (2 clocks), abc_to_dq (4 clocks), dq_to_abc (5 clocks), vdq_feedforward, and an SPI peripheral, all at 10 MHz.',
+          'Each module has a testbench. The largest sine or cosine error over 0–360° is 1.05 × 10⁻⁴.',
+          'In an open-loop test the FPGA acted as an inverter feeding the grid model in the RT Box. The grid current reached 10.00 A for a 10 A reference, within 0.002 A.',
+          'The design and tests are written up as a guidebook in Indonesian, listed under Publications.'
+        ],
+        specs: [['My role', 'Wrote the modules and ran the tests'], ['Board', 'Cmod S7-25'], ['Clock', '10 MHz'], ['Tested with', 'PLECS RT Box 2']],
+        figures: [
+          [IMG + 'cordic-rtbox-cmod.webp', 'Cmod S7-25 connected to the RT Box 2 through its digital breakout board.'],
+          [IMG + 'cordic-vdq.webp', 'v_d and v_q computed by the FPGA from the RT Box grid voltage: 311 V and 0 V, as designed. Axis labels are in Indonesian.'],
+          [IMG + 'cordic-idq.webp', 'Open-loop test: grid current in dq coordinates, 10 A on d and 0 on q. Axis labels are in Indonesian.']
+        ],
+        links: []
+      },
+      {
+        id: 'inverter-test', category: 'Power Electronics', image: IMG + 'inverter-boards.webp', status: 'progress', year: '2026', kind: 'Laboratory project',
+        title: 'Open-Loop Testing of a Lab Inverter',
+        formal: 'Three-phase two-level IGBT inverter with LC filters and a wye resistive load, controlled by a NUCLEO-G474RE',
+        summary: 'Before a lab inverter runs closed-loop control, its switching, sensors, and output have to agree with calculation. These tests check that at a safe 30 V.',
+        result: 'At 30 V DC with a 20.2 Ω load, the measured voltage-to-current ratio was 20.1 Ω, and the current led the voltage by 2.3° against 1.7° calculated.',
+        skills: ['STM32 (C)', 'Sensor calibration', 'Python'],
+        points: [
+          'Wrote the open-loop firmware: SPWM at m = 0.8 and 50 Hz, 10 kHz switching with 1 µs deadtime, and a soft start.',
+          'Calibrated the six channels of a Taraz USM-3IV sensor with linear regression. All six are within the 1% accuracy of the datasheet.',
+          'Fitted sine waves to oscilloscope CSV data in Python for peak, phase, and harmonics. Voltage and current both measured 17% below calculation, possibly from IGBT drop and deadtime or from the sensor output scale.',
+          'Found a reversed current-sensor polarity on phase a. After the wire was turned around, the three phase currents were 120° apart with equal amplitude.'
+        ],
+        specs: [['My role', 'Wrote the firmware and ran the tests'], ['Control', 'NUCLEO-G474RE, IR2110 drivers'], ['Power stage', 'Six IGBTs, LC filter per phase'], ['Test', '30 V DC, 20.2 Ω and 15 Ω']],
+        figures: [
+          [IMG + 'inverter-boards.webp', 'Control board, power board with heatsink, filter inductors, USM-3IV sensor, and load resistors.'],
+          [IMG + 'inverter-bench.webp', 'Test bench with GW Instek GPD-3303S supplies and a GDS-3154 oscilloscope.'],
+          [IMG + 'inverter-pwm.webp', 'Complementary STM32 PWM at 10.04 kHz with about 1 µs deadtime.'],
+          [IMG + 'inverter-currents.webp', 'The three phase currents after the sensor polarity fix, 120° apart.']
+        ],
         links: []
       },
       {
@@ -182,6 +189,62 @@ export default {
           [IMG + 'fmu-gfl-result.webp', 'Grid voltage (top) and inverter current (bottom) in PLECS. The current reaches its 10 A reference within the first cycle.'],
           [IMG + 'fmu-simulink.webp', 'Three-phase current of the simple inverter FMU in MATLAB/Simulink, with the same 5 A peak as the native PLECS model.']
         ],
+        links: []
+      },
+      {
+        id: 'thesis', category: 'Power Electronics', image: IMG + 'cover-thesis.svg', status: 'done', year: '2026', kind: 'Bachelor thesis',
+        title: 'Current Quality of a Grid-Connected Inverter',
+        formal: 'Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter',
+        summary: 'Inverter filters lose effectiveness at high current, which distorts the electricity sent to the grid. I simulated the effect and measured how much a control system can correct it.',
+        result: 'In simulation, current control cut low-order distortion by 85 to 96% while the current stayed below the saturation point.',
+        skills: ['LTspice', 'Circuit modeling', 'Data analysis'],
+        points: [
+          'Modeled a sendust powder-core inductor (KS250-060A-HF) as a nonlinear element in LTspice, using the flux-linkage versus current curve from its datasheet.',
+          'Compared it with an ideal inductor across injection current and DC-link voltage, in open loop and with closed-loop current control.',
+          'At about 10.75 A fundamental, the inductance near the current peak drops from 4.85 mH to about 1.85 mH, and low-order current THD rises from 0.35% to 1.31%, led by the fifth harmonic.',
+          'Closed-loop control cuts low-order THD by 85–96% while the current stays below the saturation current (about 9.08 A). The reduction falls to about 49% at 21.38 A.'
+        ],
+        specs: [['Tool', 'LTspice'], ['Core', 'KS250-060A-HF'], ['THD at 10.75 A', '0.35% → 1.31%'], ['Defended', '2026']],
+        figures: [
+          [IMG + 'thesis-chart.svg', 'Distortion in the current sent to the grid, without and with control.'],
+          [IMG + 'thesis-thd.webp', 'Low-order THD versus injection current: open loop, closed loop, and ideal inductor.'],
+          [IMG + 'thesis-saturation.webp', 'Output current with an ideal inductor and with the saturating model.']
+        ],
+        links: []
+      },
+      {
+        id: 'logbook', category: 'Embedded', image: IMG + 'logbook-welcome.webp', status: 'prototype', year: '2026', kind: 'Laboratory tool',
+        title: 'RFID Visitor Logbook',
+        formal: 'ESP32-C3 card reader with a Google Sheets record',
+        summary: 'Registered visitors tap a card at the lab door instead of signing a paper guest book. Each visit is saved to an online spreadsheet.',
+        result: 'The prototype reads cards, greets visitors by name, and records visits without a computer at the door.',
+        skills: ['ESP32', 'PCB design (KiCad)', 'Google Apps Script'],
+        points: [
+          'An ESP32-C3 reads the card through an MFRC522 and posts the UID over HTTPS to Google Apps Script, which matches it and logs the time in a Google Sheet.',
+          'An OLED greets the visitor by name or flags an unregistered card, with green and red LEDs.',
+          'Single-sided 46 × 48 mm PCB in KiCad, laid out for toner transfer, and a 3D-printed case.'
+        ],
+        specs: [['MCU', 'ESP32-C3'], ['Reader', 'MFRC522'], ['Backend', 'Google Apps Script'], ['PCB', '46 × 48 mm']],
+        figures: [
+          [IMG + 'logbook-welcome.webp', 'Welcome screen after a registered tap.'],
+          [IMG + 'logbook-prototype.webp', 'Breadboard prototype: ESP32-C3 SuperMini, RC522 reader, and OLED.']
+        ],
+        links: [['Earlier version on GitHub', 'https://github.com/Grsliy/Tapping-system-for-laboratory']]
+      },
+      {
+        id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project, team lead',
+        title: 'SeBatt: Tamper Detection for EV Batteries',
+        formal: 'Secure battery identity chip, Hackathon Deeptech 2026, IoT track',
+        summary: 'A chip design that signs each battery reading, so a battery swap station can tell whether the record was edited.',
+        result: 'All 26 simulation tests of the authentication chain passed.',
+        skills: ['Verilog', 'Hardware security', 'Python'],
+        points: [
+          'Each periodic voltage sample gets a counter value that can only increase and an HMAC-SHA-256 tag, so edited, deleted, or inserted samples fail the check at the station.',
+          'All IP is plain Verilog/SystemVerilog with no vendor IP or soft processor: I2C reader for an ADS1115 ADC, HMAC-SHA-256, a ring-oscillator PUF key path, and a UART link to a Python station emulator.',
+          'The authentication chain passes 26 of 26 cocotb simulation tests. Bitstreams are built for a Cmod S7 and a Kria KV260.'
+        ],
+        specs: [['My role', 'Team lead'], ['HDL', 'Verilog/SystemVerilog'], ['Crypto', 'HMAC-SHA-256'], ['Tests', '26/26 cocotb'], ['Boards', 'Cmod S7, KV260']],
+        figures: [],
         links: []
       },
       {
