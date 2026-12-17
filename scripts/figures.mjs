@@ -1,7 +1,5 @@
 // Draws the SVG figures in Asset/img/. Run "npm run figures" after changing a number here.
-// Waveforms come from the inverter calculation in inverter.mjs.
 import { writeFile } from 'node:fs/promises';
-import { simulate, VDC } from './inverter.mjs';
 
 const BG = '#0d0c0c', LINE = '#2c2626', INK = '#f2efeb', MUTED = '#a09c9a', RED = '#e32b3c';
 const svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Arial, Helvetica, sans-serif"><rect width="${w}" height="${h}" fill="${BG}"/>${body}</svg>\n`;
@@ -10,16 +8,6 @@ const path = (d, c, w = 5, extra = '') => `<path d="${d}" fill="none" stroke="${
 const text = (x, y, s, size = 34, c = MUTED, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${c}" ${extra}>${s}</text>`;
 const grid = (w, h, step) => { let s = ''; for (let x = step; x < w; x += step) s += `M${x} 0V${h}`; for (let y = step; y < h; y += step) s += `M0 ${y}H${w}`; return path(s, '#1a1717', 2); };
 const poly = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
-
-// Before and after the filter, same time axis
-{
-  const w = 1600, h = 1000, { v, c, thd } = simulate(3000, 0.010), n = v.length;
-  const step = (data, max, half) => { let d = '', last = null; for (let k = 0; k < n; k++) { const y = (h / 2 - data[k] / max * half).toFixed(1), x = (k / n * w).toFixed(1); if (last === null) d = `M0 ${y}`; else if (y !== last) d += `H${x}V${y}`; last = y; } return d + `H${w}`; };
-  const smooth = []; for (let k = 0; k <= n; k += 10) smooth.push([k / n * w, h / 2 - c[Math.min(n - 1, k)] / 17 * 330]);
-  await save('inverter-voltage.svg', svg(w, h, grid(w, h, 100) + path(`M0 ${h / 2}H${w}`, LINE, 3) + path(step(v, VDC * 2 / 3, 330), MUTED, 3)));
-  await save('inverter-current.svg', svg(w, h, grid(w, h, 100) + path(`M0 ${h / 2}H${w}`, LINE, 3) + path(poly(smooth), RED, 9)));
-  console.log(`Inverter figures: current THD ${thd.toFixed(1)}%`);
-}
 
 // Thesis result: low-order THD in percent, open loop and closed loop
 {
