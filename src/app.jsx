@@ -16,9 +16,7 @@ const archive = data.projects.items.map(p => {
   const shots = p.figures.map(([image, caption]) => ({ image, caption }));
   return { ...p, type: shots.length > 1 ? 'render' : 'image', role: p.formal, description: p.summary, renders: shots, media: shots[0]?.image || p.image };
 });
-archive.sort((x, y) => (y.featured ? 1 : 0) - (x.featured ? 1 : 0));
 const byId = id => archive.find(p => p.id === id);
-const featured = archive.filter(p => p.featured);
 const experiences = data.experience.roles;
 const guidebooks = data.publications.items.filter(p => p.kind === 'Guidebook');
 
@@ -111,7 +109,7 @@ function Hero({ onProject }) {
       <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>{H.manifesto[0]}<br />{H.manifesto[1]}</p></div>
       <div className="hero-stats"><div><span className="display">{archive.length}</span><p>{H.stats.projects[0]}<br/>{H.stats.projects[1]}</p></div><div><span className="display">{experiences.length}</span><p>{H.stats.roles[0]}<br/>{H.stats.roles[1]}</p></div><div className="hero-award-stat"><span className="display">{guidebooks.length}</span><a href="#publications">{H.stats.guidebooks}<ArrowUpRight size={12}/></a></div><a href={data.cv} download aria-label={H.cv}><Download size={16}/><span>{H.cv}</span></a></div>
     </motion.div>
-    <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(featured[0])}><span className="play-circle"><ArrowUpRight size={12} /></span>{H.reel[0]}<span className="muted">{H.reel[1]}</span></button><span className="hero-scroll">{H.scroll} <ArrowDown size={13}/></span><span className="edition">{H.edition}</span></div>
+    <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(byId('thesis'))}><span className="play-circle"><ArrowUpRight size={12} /></span>{H.reel[0]}<span className="muted">{H.reel[1]}</span></button><span className="hero-scroll">{H.scroll} <ArrowDown size={13}/></span><span className="edition">{H.edition}</span></div>
   </section>;
 }
 
