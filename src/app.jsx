@@ -209,58 +209,56 @@ function Portfolio({ onProject }) {
   </section>;
 }
 
-function Breakdown() {
-  const B = T.breakdown;
-  const ref = useRef(null);
-  const enabled = useContext(MotionContext);
-  const [manual, setManual] = useState(false);
-  const [cut, setCut] = useState(65);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  useMotionValueEvent(scrollYProgress, 'change', v => { if (!manual && enabled) setCut(Math.round(90 - v * 80)); });
-  const titleX = useTransform(scrollYProgress, [0, 1], [30, -30]);
-  return <section className="breakdown section-wrap" ref={ref} aria-labelledby="breakdown-title">
-    <Reveal className="breakdown-copy"><span className="eyebrow">{B.eyebrow}</span><motion.h2 id="breakdown-title" className="display" style={enabled ? { x: titleX } : {}}>{B.title[0]}<br/><span className="accent">{B.title[1]}</span></motion.h2><p>{B.text}</p><span className="breakdown-credit">{B.credit[0]}<br/>{B.credit[1]}</span></Reveal>
-    <Reveal className="comparison"><div className="comparison-stage" style={{ '--cut': `${enabled || manual ? cut : 50}%` }}><MediaImage src={B.before[1]} alt={B.before[2]}/><div className="comparison-final"><MediaImage src={B.after[1]} alt={B.after[2]}/></div><span className="comparison-label raw-label">{B.before[0]}</span><span className="comparison-label final-label">{B.after[0]}</span><div className="comparison-divider"><span><ChevronLeft size={14}/><ChevronRight size={14}/></span></div><input aria-label="Compare before and after the filter" aria-valuetext={`${cut}% before, ${100 - cut}% after the filter`} type="range" min="0" max="100" value={enabled || manual ? cut : 50} onChange={e => { setManual(true); setCut(Number(e.target.value)); }}/></div><div className="comparison-caption"><span>{B.caption[0]}</span><span>{B.caption[1]}</span></div></Reveal>
-  </section>;
+// The lab inverter, cut out of one bench photo. Scrolling into view moves each part from its place on the bench
+// to a row in the order the power flows through it. The button does the same by hand.
+const STAGE = 1.3;                                          // width / height of the stage
+const BENCH = { x: -60, w: 2136, h: 2136 / STAGE, y: 760 - 2136 / STAGE / 2 }; // part of the photo shown in the bench view
+const mix = (a, b, e) => a + (b - a) * e;
+function partFrame(part, e) {
+  const [x0, y0, x1, y1] = part.box, [cx, cy, w] = part.spot, ratio = (y1 - y0) / (x1 - x0);
+  const bench = { cx: ((x0 + x1) / 2 - BENCH.x) / BENCH.w * 100, cy: ((y0 + y1) / 2 - BENCH.y) / BENCH.h * 100, w: (x1 - x0) / BENCH.w * 100 };
+  const width = mix(bench.w, w, e), height = width * ratio * STAGE;
+  return { cx: mix(bench.cx, cx, e), cy: mix(bench.cy, cy, e), w: width, h: height };
 }
-
-// Filter inductance against current, with the distortion measured at six simulated currents.
-function Saturation({ onProject }) {
-  const S = T.saturation, { points, model } = S;
+function ExplodedPart({ part, index, open, active, onFocus }) {
+  const frame = useTransform(open, e => partFrame(part, e));
+  const left = useTransform(frame, f => `${f.cx - f.w / 2}%`), top = useTransform(frame, f => `${f.cy - f.h / 2}%`), width = useTransform(frame, f => `${f.w}%`);
+  const filter = useTransform(open, e => `drop-shadow(0 ${(e * 22).toFixed(1)}px ${(e * 30).toFixed(1)}px #000b)`);
+  const tag = useTransform(open, [0.6, 0.95], [0, 1]);
+  const [x0, y0, x1, y1] = part.box;
+  return <motion.div className={`exploded-part ${active === part.id ? 'is-active' : ''} ${active && active !== part.id ? 'is-dim' : ''}`} style={{ left, top, width }}>
+    <motion.button style={{ filter }} onPointerEnter={() => onFocus(part.id)} onPointerLeave={() => onFocus(null)} onFocus={() => onFocus(part.id)} onBlur={() => onFocus(null)} aria-label={`${part.name}. ${part.text}`}>
+      <img src={`./Asset/img/exploded-${part.id}.webp`} alt="" width={x1 - x0} height={y1 - y0} loading="lazy" draggable="false"/>
+    </motion.button>
+    <motion.span className="exploded-dot display" style={{ opacity: tag }} aria-hidden="true">{index + 1}</motion.span>
+    <motion.span className="exploded-name" style={{ opacity: tag }} aria-hidden="true">{part.name}</motion.span>
+  </motion.div>;
+}
+function Exploded({ onProject }) {
+  const E = T.exploded, parts = E.parts;
   const enabled = useContext(MotionContext);
-  const [step, setStep] = useState(S.start);
-  const [amps, open, closed, note] = points[step];
-  const AXIS = { amps: 24, henry: 5, bar: 6 };
-  const inductance = a => model.inductance / (1 + (a / model.current) ** 2);
-  const x = a => a / AXIS.amps * 100, y = a => 100 - inductance(a) / AXIS.henry * 100;
-  const curve = 'M' + Array.from({ length: 97 }, (_, i) => i / 4).map(a => `${x(a).toFixed(2)} ${y(a).toFixed(2)}`).join('L');
-  const moving = useSpring(amps, { stiffness: 120, damping: 24 });
-  useEffect(() => { enabled ? moving.set(amps) : moving.jump(amps); }, [amps, enabled, moving]);
-  const left = useTransform(moving, a => `${x(a)}%`), top = useTransform(moving, a => `${y(a)}%`);
-  const clipPath = useTransform(moving, a => `inset(-10% ${100 - x(a)}% -10% 0)`);
-  const removed = Math.round((1 - closed / open) * 100);
-  const drawing = (className, style) => <motion.svg className={className} style={style} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={curve} vectorEffect="non-scaling-stroke"/></motion.svg>;
-  return <section className="saturation section-wrap" aria-labelledby="saturation-title">
-    <Reveal className="saturation-copy"><span className="eyebrow">{S.eyebrow}</span><h2 id="saturation-title" className="display">{S.title[0]}<br/><span className="accent">{S.title[1]}</span></h2><p>{S.text}</p><button className="text-link" onClick={() => onProject(byId('thesis'))}>{S.button}<ArrowUpRight size={18}/></button><span className="saturation-credit">{S.credit[0]}<br/>{S.credit[1]}</span></Reveal>
-    <Reveal className="saturation-panel">
-      <div className="saturation-head"><span>{S.curve}</span><span>{inductance(amps).toFixed(1)} of {model.inductance.toFixed(1)} mH</span></div>
-      <div className="saturation-chart" role="img" aria-label={`${S.curve} falls from ${model.inductance.toFixed(1)} mH at low current to ${inductance(amps).toFixed(1)} mH at ${amps.toFixed(2)} A`}>
-        {drawing('curve-rest')}{drawing('curve-done', { clipPath })}
-        <span className="saturation-limit" style={{ left: `${x(model.current)}%` }}><span>{model.current.toFixed(1)} A, {S.limit}</span></span>
-        {points.map(([a]) => <span key={a} className="saturation-mark" style={{ left: `${x(a)}%`, top: `${y(a)}%` }}/>)}
-        <span className="saturation-axis"><span>0 A</span><span>{AXIS.amps} A</span></span>
-        <motion.span className="saturation-dot" style={{ left, top }}/>
-      </div>
-      <label className="saturation-slider"><span>{S.slider}</span><output>{amps.toFixed(2)} A</output>
-        <input type="range" min="0" max={points.length - 1} step="1" value={step} onChange={e => setStep(Number(e.target.value))} style={{ '--fill': `${step / (points.length - 1) * 100}%` }} aria-valuetext={`${amps.toFixed(2)} A. ${S.bars[0]} ${open.toFixed(2)}%, ${S.bars[1].toLowerCase()} ${closed.toFixed(2)}%`}/>
-      </label>
-      <div className="saturation-ticks" aria-hidden="true">{points.map(([a], i) => <span key={a} className={i === step ? 'current' : ''} onClick={() => setStep(i)}>{a.toFixed(1)}</span>)}</div>
-      <div className="saturation-result">
-        <div className="saturation-bars">{[open, closed].map((value, i) => <div key={S.bars[i]} className={i ? 'controlled' : ''}><span>{S.bars[i]}</span><strong>{value.toFixed(2)}%</strong><i><b style={{ width: `${value / AXIS.bar * 100}%` }}/></i></div>)}</div>
-        <p className="saturation-removed"><span className="display">{removed}%</span>{S.removed}</p>
-      </div>
-      <p className="saturation-note">{note}</p>
+  const ref = useRef(null);
+  const [manual, setManual] = useState(null);
+  const [active, setActive] = useState(null);
+  const [isOpen, setIsOpen] = useState(!enabled);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'center 0.5'] });
+  const open = useSpring(enabled ? 0 : 1, { stiffness: 80, damping: 20, restDelta: 0.001 });
+  useMotionValueEvent(scrollYProgress, 'change', v => { if (manual === null && enabled) open.set(Math.min(1, Math.max(0, v))); });
+  useMotionValueEvent(open, 'change', v => setIsOpen(v > 0.5));
+  useEffect(() => { if (!enabled) open.jump(manual ?? 1); else if (manual !== null) open.set(manual); }, [enabled, manual, open]);
+  const lines = useTransform(open, e => parts.slice(1).map((p, i) => { const a = partFrame(parts[i], e), b = partFrame(p, e); return `M${a.cx} ${a.cy}L${b.cx} ${b.cy}`; }).join(''));
+  const lineOpacity = useTransform(open, [0.45, 0.9], [0, 1]);
+  return <section className="exploded section-wrap" aria-labelledby="exploded-title">
+    <Reveal className="exploded-copy"><span className="eyebrow">{E.eyebrow}</span><h2 id="exploded-title" className="display">{E.title[0]}<br/><span className="accent">{E.title[1]}</span></h2><p>{E.text}</p></Reveal>
+    <Reveal className="exploded-details" delay={0.08}>
+      <ol className="exploded-list">{parts.map((p, i) => <li key={p.id} className={active === p.id ? 'is-active' : ''} onPointerEnter={() => setActive(p.id)} onPointerLeave={() => setActive(null)}><span className="display">{String(i + 1).padStart(2, '0')}</span><span><strong>{p.name}</strong>{p.text}</span></li>)}</ol>
+      <div className="exploded-actions"><button className="outline-button" onClick={() => setManual(isOpen ? 0 : 1)} aria-pressed={isOpen}>{isOpen ? E.toggle[1] : E.toggle[0]}</button><button className="text-link" onClick={() => onProject(byId(E.project))}>{E.button}<ArrowUpRight size={18}/></button></div>
+      <span className="exploded-credit">{E.credit[0]}<br/>{E.credit[1]}</span>
     </Reveal>
+    <div className="exploded-stage" ref={ref} style={{ aspectRatio: STAGE }}>
+      <svg className="exploded-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><motion.path d={lines} style={{ opacity: lineOpacity }} vectorEffect="non-scaling-stroke"/></svg>
+      {parts.map((p, i) => <ExplodedPart key={p.id} part={p} index={i} open={open} active={active} onFocus={setActive}/>)}
+    </div>
   </section>;
 }
 
@@ -399,8 +397,7 @@ function App() {
         <Hero onProject={setProject}/>
         <Portfolio onProject={setProject}/>
         <Publications onProject={setProject}/>
-        <Breakdown/>
-        <Saturation onProject={setProject}/>
+        <Exploded onProject={setProject}/>
         <About/>
         <Journey onProject={setProject}/>
         <Contact onProject={setProject}/>

@@ -376,37 +376,22 @@ export default {
       types: { set: 'IMAGE SET', diagram: 'DIAGRAM', image: 'PHOTO' }
     },
 
-    breakdown: {
-      eyebrow: 'A LOOK INSIDE AN INVERTER',
-      title: ['FROM PULSES.', 'TO POWER.'],
-      text: 'An inverter switches direct current on and off thousands of times a second. A filter turns those pulses into the smooth current used by the grid.',
-      credit: ['Calculated for one phase and one 50 Hz cycle', '700 V supply · 3 kHz switching · 10 mH filter'],
-      before: ['BEFORE THE FILTER', IMG + 'inverter-voltage.svg', 'Inverter output voltage, a train of narrow pulses'],
-      after: ['AFTER THE FILTER', IMG + 'inverter-current.svg', 'Filtered current, close to a smooth sine wave'],
-      caption: ['DRAG TO COMPARE', 'DRAG / SCROLL']
-    },
-
-    // Numbers from Table 4.6 and Equation 3-6 of the thesis. points: current (A), distortion without control (%), with control (%), note.
-    saturation: {
-      eyebrow: 'FROM MY THESIS',
-      title: ['WHEN THE CORE', 'SATURATES.'],
-      text: 'The filter of an inverter uses a coil on a magnetic core. At high current the core saturates, the coil loses inductance, and the output current becomes distorted. I simulated how much of that distortion a control system can remove.',
-      credit: ['LTspice simulation, not a hardware test', 'Distortion is low-order THD. Current is the peak of the 50 Hz component.'],
-      button: 'VIEW THE THESIS PROJECT',
-      slider: 'Turn up the current',
-      curve: 'Filter inductance',
-      limit: 'half is lost',
-      bars: ['Distortion without control', 'Distortion with control'],
-      removed: 'of the distortion removed by control',
-      model: { inductance: 4.854, current: 9.08 },
-      start: 2,
-      points: [
-        [5.32, 0.97, 0.04, 'Below saturation. Control removes almost all of the distortion.'],
-        [8.48, 0.78, 0.12, 'Just below saturation. Distortion stays low, and control removes most of it.'],
-        [10.70, 1.34, 0.22, 'Close to the rated current. The core is already saturating, but distortion is still low.'],
-        [14.96, 2.64, 0.90, 'Well past saturation. Distortion doubles, and control removes about two thirds of it.'],
-        [18.31, 4.27, 1.33, 'Twice the saturation current. Distortion keeps growing with the current.'],
-        [21.38, 5.42, 2.76, 'The highest current tested. Control removes only about half of the distortion.']
+    // Parts of the lab inverter, cut out of one bench photo. box is the part's place in that photo (2016 × 1512 px).
+    // spot is where it goes in the parts view: centre x, centre y, and width, in % of the stage.
+    exploded: {
+      eyebrow: 'A LOOK INSIDE THE HARDWARE',
+      title: ['ONE INVERTER,', 'FIVE PARTS.'],
+      text: 'The three-phase inverter from my open-loop tests, cut out of one bench photo. Scroll to lay the parts out in the order the power flows through them.',
+      project: 'inverter-test',
+      button: 'VIEW THE TEST PROJECT',
+      toggle: ['SHOW THE PARTS', 'SHOW THE BENCH'],
+      credit: ['Photo from the lab bench, December 2026', 'Open-loop test at 30 V DC'],
+      parts: [
+        { id: 'control', name: 'Control board', text: 'NUCLEO-G474RE and three IR2110 gate drivers. Runs my open-loop SPWM firmware.', box: [0, 800, 425, 1295], spot: [14, 68, 24] },
+        { id: 'power', name: 'Power board', text: 'Six IGBTs on one heatsink, switching the 30 V DC bus at 10 kHz.', box: [225, 255, 835, 780], spot: [37, 32, 30] },
+        { id: 'filter', name: 'LC filter', text: 'About 5 mH and 4.73 µF per phase. Smooths the switched voltage into a sine wave.', box: [735, 280, 1145, 750], spot: [57, 70, 21] },
+        { id: 'sensor', name: 'Sensor board', text: 'Taraz USM-3IV with three isolated voltage and three current channels, calibrated within 1%.', box: [1180, 720, 1695, 1055], spot: [78, 34, 25] },
+        { id: 'load', name: 'Load', text: 'Power resistors in wye, tested at 20.2 Ω and 15 Ω per phase.', box: [1515, 225, 2016, 635], spot: [86, 72, 22] }
       ]
     },
 
