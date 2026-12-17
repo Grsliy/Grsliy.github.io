@@ -82,6 +82,14 @@ const arrow = (x1, y1, x2, y2, c = MUTED) => { const a = Math.atan2(y2 - y1, x2 
 {
   const w = 600, h = 800, cover = (name, b) => save(name, svg(w, h, grid(w, h, 60) + b));
   const curve = (fn, x0 = 0, x1 = w) => { const p = []; for (let x = x0; x <= x1; x += 2) p.push([x, fn(x)]); return poly(p); };
+  const wave = (k, amp = 105) => curve(x => 570 - amp * Math.sin(2 * Math.PI * x / 400 - k * 2 * Math.PI / 3));
+  await cover('pub-textbook.svg', path(wave(0), RED, 6) + path(wave(1), INK, 6) + path(wave(2), '#7b7371', 6));
+  // Discrete model: a sine computed in fixed steps
+  {
+    const y = x => 570 - 110 * Math.sin(2 * Math.PI * x / 400); let s = `M0 ${y(0)}`, dots = '';
+    for (let x = 25; x <= w; x += 25) { s += `H${x}V${y(x).toFixed(1)}`; dots += `<circle cx="${x}" cy="${y(x).toFixed(1)}" r="6" fill="${INK}"/>`; }
+    await cover('pub-model.svg', path('M0 570H600', '#5a5250', 3) + path(curve(y), '#7b7371', 4) + path(s, RED, 5) + dots);
+  }
   // Illustration of saturation: flux linkage flattens, the ideal inductor stays straight
   await cover('pub-thesis.svg', path('M60 420V710H560', '#5a5250', 3) + path('M60 710L420 430', INK, 5, 'stroke-dasharray="12 12"') + path(curve(x => 710 - 215 * Math.tanh((x - 60) * 280 / 360 / 215), 60, 560), RED, 7));
 }
