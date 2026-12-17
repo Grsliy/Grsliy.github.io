@@ -66,6 +66,12 @@ function SwapIcon({ id, children }) {
   return <AnimatePresence mode="popLayout" initial={false}><motion.span key={id} className="swap-icon" initial={{ opacity: 0, scale: 0.5, filter: 'blur(4px)' }} animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, scale: 0.5, filter: 'blur(4px)' }} transition={{ duration: 0.2 }}>{children}</motion.span></AnimatePresence>;
 }
 
+// Heading text rises from behind a mask. The outer span stays still, so it never leaves the view by moving.
+function MaskText({ children }) {
+  const enabled = useContext(MotionContext);
+  return <motion.span className="mask-text" initial={enabled ? 'hidden' : false} whileInView="shown" viewport={{ once: false, margin: FROM_BELOW }}><motion.span variants={{ hidden: { y: '110%' }, shown: { y: '0%' } }} transition={{ duration: 0.8, ease: EASE }}>{children}</motion.span></motion.span>;
+}
+
 // On/off switch. The knob stretches while it travels and settles round.
 function Switch({ on }) {
   const reduced = useReducedMotion();
@@ -203,7 +209,7 @@ function RailProgress({ rail }) {
 
 function Tabs({ id, label, items, value, onChange }) {
   return <div className="filters" role="group" aria-label={label}>
-    {items.map(c => <button key={c} className={value === c ? 'selected' : ''} aria-pressed={value === c} onClick={() => onChange(c)}>{c}{c === value && <motion.span className="filter-line" layoutId={`filter-line-${id}`}/>}</button>)}
+    {items.map(c => <button key={c} className={value === c ? 'selected' : ''} aria-pressed={value === c} onClick={() => onChange(c)}>{c === value && <motion.span className="filter-pill" layoutId={`filter-pill-${id}`} transition={{ type: 'spring', stiffness: 420, damping: 34 }}/>}<span>{c}</span></button>)}
   </div>;
 }
 
@@ -213,7 +219,7 @@ function Portfolio({ onProject }) {
   const results = archive.filter(p => (category === T.work.all || p.category === category) && `${p.title} ${p.category} ${p.role} ${p.skills.join(' ')}`.toLowerCase().includes(query.toLowerCase()));
   const rail = useRail(category + query + results.length);
   return <section id="portfolio" className="portfolio section-wrap">
-    <Reveal className="section-heading"><div><span className="eyebrow">{T.work.eyebrow}</span><h2>{T.work.title}<span className="accent">.</span></h2></div><RailControls rail={rail} name="projects"/></Reveal>
+    <Reveal className="section-heading"><div><span className="eyebrow">{T.work.eyebrow}</span><h2><MaskText>{T.work.title}<span className="accent">.</span></MaskText></h2></div><RailControls rail={rail} name="projects"/></Reveal>
     <Reveal className="portfolio-toolbar">
       <Tabs id="work" label="Work categories" items={categories} value={category} onChange={setCategory}/>
       <label className="search-box"><Search size={15}/><span>{T.work.search}</span><input aria-label="Search work" type="search" placeholder={T.work.placeholder} value={query} onChange={e => setQuery(e.target.value)}/></label>
@@ -285,7 +291,7 @@ function Publications({ onProject }) {
   const shown = items.filter(p => group === all || groups.find(([id]) => id === p.group)[1] === group);
   const rail = useRail(group);
   return <section id="publications" className="publications section-wrap">
-    <Reveal className="section-heading"><div><span className="eyebrow">{P.eyebrow}</span><h2>{P.title}<span className="accent">.</span></h2></div><RailControls rail={rail} name="publications"/></Reveal>
+    <Reveal className="section-heading"><div><span className="eyebrow">{P.eyebrow}</span><h2><MaskText>{P.title}<span className="accent">.</span></MaskText></h2></div><RailControls rail={rail} name="publications"/></Reveal>
     {tabs.length > 2 && <Reveal className="portfolio-toolbar"><Tabs id="publications" label="Publication groups" items={tabs} value={group} onChange={setGroup}/></Reveal>}
     <ol ref={rail.ref} className={rail.all ? 'publication-grid' : 'publication-grid rail'} {...rail.props}>{shown.map((p, i) => {
       const cover = <span className={`publication-cover ${p.cover ? '' : 'original'}`} aria-hidden="true"><MediaImage src={p.image} alt=""/>{p.cover && <><span className="publication-kind">{p.kind}</span><span className="publication-name display">{p.cover[0]}<br/><span className="accent">{p.cover[1]}</span></span></>}{p.project && <span className="project-hover"><ArrowUpRight size={22}/></span>}</span>;
@@ -317,7 +323,7 @@ function About() {
 function Journey({ onProject }) {
   const [open, setOpen] = useState(0);
   return <section id="experience" className="journey section-wrap">
-    <Reveal className="section-heading"><div><span className="eyebrow">{T.journey.eyebrow}</span><h2>{T.journey.title}<span className="accent">.</span></h2></div><a className="text-link" href={data.cv} download>{T.journey.resume}<Download size={16}/></a></Reveal>
+    <Reveal className="section-heading"><div><span className="eyebrow">{T.journey.eyebrow}</span><h2><MaskText>{T.journey.title}<span className="accent">.</span></MaskText></h2></div><a className="text-link" href={data.cv} download>{T.journey.resume}<Download size={16}/></a></Reveal>
     <div className="journey-grid"><div className="experience-list">{experiences.map((job, i) => <Reveal className={`experience-row ${open === i ? 'is-open' : ''}`} key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="experience-date">{job.when}</span><span><h3>{job.title}</h3><span className="experience-place">{job.place}</span></span>{open === i ? <Minus size={18}/> : <Plus size={18}/>}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{job.points.join(' ')}</p></motion.div>}</AnimatePresence></Reveal>)}</div>
     <Reveal className="awards-panel"><p className="eyebrow">{T.journey.milestonesEyebrow}</p><h3 className="display">{T.journey.milestonesTitle[0]}<br/><span className="accent">{T.journey.milestonesTitle[1]}</span></h3><div className="award-list">{T.journey.milestones.map(([title, year, id], i) => <button key={title} onClick={() => onProject(byId(id))}><span>{String(i + 1).padStart(2, '0')}</span><span>{title}<small>{year}</small></span><ArrowUpRight size={19}/></button>)}</div></Reveal></div>
   </section>;
