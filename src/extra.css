@@ -236,3 +236,6 @@ html[data-motion="off"] .rail .project-open, html[data-motion="off"] .rail .publ
 .site :is(.skill-tags span, .award-list small, .activity-place, .activity-head > span) { font-size: 12px; }
 .site .experience-place { font-size: 13px; }
 @media (max-width: 600px) { .site .experience-place { font-size: 12px; } }
+
+/* Body copy: avoid a single word alone on the last line */
+.site :is(p, li, h3, blockquote) { text-wrap: pretty; }
