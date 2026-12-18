@@ -28,6 +28,9 @@ export default {
 
   experience: {
     title: 'Experience',
+    committees: 'Student Activities',
+    // The row that holds the entries marked committee: true
+    group: { title: 'Student Activities', place: 'PKM team and three student committees', when: '2022 – 2024' },
     roles: [
       {
         title: 'Laboratory Assistant',
@@ -59,6 +62,33 @@ export default {
         place: 'Hackathon Deeptech 2026, ICDeC ITB Innovation Park',
         when: 'October 2026',
         points: ['Led the team. Our proposal was selected for the onsite round, where we built a chip design that detects tampered battery records.']
+      },
+      // Student committees. committee: true keeps them out of the work and lab count in the hero.
+      // short is their one line in the PDF.
+      // A committee joined in more than one year is one entry, newest role first.
+      {
+        title: 'Student Creativity Program (PKM)', committee: true, short: 'PKM 2023, electronics and backend',
+        place: 'Universitas Gadjah Mada',
+        when: 'Feb – Oct 2023',
+        points: ['Handled the electronics and the backend of the team project.']
+      },
+      {
+        title: 'Vice Head, Media and Documentation Division', committee: true, short: 'SIMULTAN 2023 and 2024, media and documentation staff then vice head',
+        place: 'SIMULTAN 2024. Staff of the same division (DDD) in 2023',
+        when: 'Dec 2022 – Jan 2024',
+        points: ['2024, vice head: coordinated the creative content and scheduled each post.', '2023, staff: managed the social media accounts and designed content.']
+      },
+      {
+        title: 'Secretariat Staff, Technocorner', committee: true, short: 'Technocorner 2023 and 2024, secretariat staff',
+        place: 'Department of Electrical and Information Engineering, UGM. 2023 and 2024',
+        when: 'Nov 2022 – Jul 2024',
+        points: ['Both years: the contact point between participants and the committee, and kept the participant data.']
+      },
+      {
+        title: 'Staff, Engineering Charity Day Division', committee: true, short: 'Qurban Teknik (QURTEK) 2023, Engineering Charity Day staff',
+        place: 'Qurban Teknik (QURTEK) 2023, Faculty of Engineering, UGM',
+        when: 'Jun – Jul 2023',
+        points: ['Collected and managed donations, and listed the supplies needed for aid distribution.']
       }
     ]
   },
