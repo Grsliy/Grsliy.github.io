@@ -107,7 +107,7 @@ export default {
     // Cards appear in this order. category feeds the filter buttons. image is the card picture.
     items: [
       {
-        id: 'hil-rl', category: 'FPGA', image: IMG + 'hil-rl-bench.webp', status: 'done', year: '2026', kind: 'Laboratory project',
+        id: 'hil-rl', category: 'FPGA', image: IMG + 'hil-rl-scope-dark.webp', status: 'done', year: '2026', kind: 'Laboratory project',
         title: 'Real-Time Test Bench for Inverter Controllers',
         formal: 'FPGA hardware-in-the-loop (HIL) for a three-phase inverter with an RL load',
         summary: 'A low-cost bench where an FPGA chip imitates an inverter and its load in real time. The controller behaves as if it were connected to real equipment.',
@@ -127,7 +127,7 @@ export default {
         links: []
       },
       {
-        id: 'hil-gfl', category: 'FPGA', image: IMG + 'hil-gfl-pwm.webp', status: 'progress', year: '2026', kind: 'Laboratory team project, project assistant',
+        id: 'hil-gfl', category: 'FPGA', image: IMG + 'hil-gfl-rtbox.webp', status: 'progress', year: '2026', kind: 'Laboratory team project, project assistant',
         title: 'Test Bench for Grid-Connected Inverters',
         formal: 'FPGA hardware-in-the-loop (HIL) for a grid-following inverter',
         summary: 'The next version of the test bench adds a simulated electricity grid, so controllers for solar and battery inverters can be tested the same way.',
@@ -140,11 +140,15 @@ export default {
           'Control runs on an STM32 NUCLEO-G474RE and is added step by step. A PLECS model serves as the reference for final results.'
         ],
         specs: [['My role', 'Project assistant'], ['Plant', 'Nexys A7-100T'], ['Controller', 'NUCLEO-G474RE'], ['Step', '100 ns'], ['Clock', '10 MHz']],
-        figures: [[IMG + 'hil-gfl-pwm.webp', 'PWM with deadtime, measured on the oscilloscope.']],
+        figures: [
+          [IMG + 'hil-gfl-rtbox.webp', 'Nexys A7-100T wired to a PLECS RT Box 2 through its digital breakout board.'],
+          [IMG + 'hil-gfl-nexys.webp', 'The Nexys A7-100T FPGA board of this test bench.'],
+          [IMG + 'hil-gfl-pwm.webp', 'PWM with deadtime, measured on the oscilloscope.']
+        ],
         links: []
       },
       {
-        id: 'firmware', category: 'Embedded', image: IMG + 'firmware-current-loop.webp', status: 'progress', year: '2026', kind: 'Laboratory team project, project assistant',
+        id: 'firmware', category: 'Embedded', image: IMG + 'firmware-spwm.webp', status: 'progress', year: '2026', kind: 'Laboratory team project, project assistant',
         title: 'STM32 Control Firmware for the Test Bench',
         formal: 'PLL and dq current control on an STM32 NUCLEO-G474RE, tested against an FPGA inverter model',
         summary: 'An inverter that feeds the grid has to follow the grid voltage and deliver the current it is asked for. This firmware does both, and it is tested against the FPGA model of an inverter instead of real power hardware.',
@@ -159,7 +163,8 @@ export default {
         specs: [['My role', 'Wrote and tested the firmware'], ['Board', 'NUCLEO-G474RE'], ['Switching', '10 kHz, 1 µs deadtime'], ['Link to FPGA', 'SPI'], ['Monitoring', 'MCUViewer']],
         figures: [
           [IMG + 'firmware-current-loop.webp', 'MCUViewer during the current-loop test with the FPGA model. The table shows i_d near its 10 A reference, and the plot shows grid voltage v_ga with phase current i_a.'],
-          [IMG + 'firmware-pll.webp', 'MCUViewer with the PLL locked: v_pd at 311.0 V and v_pq near zero, with the grid voltages and currents from the FPGA.']
+          [IMG + 'firmware-pll.webp', 'MCUViewer with the PLL locked: v_pd at 311.0 V and v_pq near zero, with the grid voltages and currents from the FPGA.'],
+          [IMG + 'firmware-spwm.webp', 'Three-phase SPWM from the NUCLEO-G474RE on the oscilloscope, one of the early test projects.']
         ],
         links: []
       },
@@ -207,7 +212,7 @@ export default {
         links: []
       },
       {
-        id: 'fmu', category: 'Power Electronics', image: IMG + 'fmu-gfl-circuit.webp', status: 'progress', year: '2026', kind: 'Research grant',
+        id: 'fmu', category: 'Power Electronics', image: IMG + 'fmu-simulink.webp', status: 'progress', year: '2026', kind: 'Research grant',
         title: 'Reusable Inverter Models Across Simulation Software',
         formal: 'Functional Mock-up Unit (FMU) models of a three-phase inverter',
         summary: 'Inverter models in a standard format, so a model made in one simulation program can run in another.',
@@ -249,7 +254,7 @@ export default {
         links: []
       },
       {
-        id: 'logbook', category: 'Embedded', image: IMG + 'logbook-welcome.webp', status: 'prototype', year: '2026', kind: 'Laboratory tool',
+        id: 'logbook', category: 'Embedded', image: IMG + 'logbook-prototype.webp', status: 'prototype', year: '2026', kind: 'Laboratory tool',
         title: 'RFID Visitor Logbook',
         formal: 'ESP32-C3 card reader with a Google Sheets record',
         summary: 'Registered visitors tap a card at the lab door instead of signing a paper guest book. Each visit is saved to an online spreadsheet.',
@@ -291,7 +296,6 @@ export default {
         links: []
       },
       {
-        id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project, team lead',
         id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project, team lead',
         title: 'SeBatt: Tamper Detection for EV Batteries',
         formal: 'Secure battery identity chip, Hackathon Deeptech 2026, IoT track',
