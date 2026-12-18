@@ -465,8 +465,7 @@ function PrintCV() {
     <h2>{data.skills.title}</h2>
     {data.skills.groups.map(([g, s]) => <p key={g}><b>{g}:</b> {s.join(', ')}</p>)}
     <p><b>Languages:</b> {data.glance.find(g => g[0] === 'Languages')[1]}</p>
-    <h2>{E.recognition}</h2>
-    {E.items.map(([h, p, y]) => <div className="cv-item" key={h}><div className="cv-row"><h3>{h}</h3><span>{y}</span></div><p>{p}</p></div>)}
+    {/* Recognition is left out: its items already appear under Experience and Publications. */}
   </div>;
 }
 
