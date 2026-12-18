@@ -368,6 +368,7 @@ export default {
     school: 'Universitas Gadjah Mada, Yogyakarta',
     years: '2022–2026',
     thesis: 'Thesis: Analysis of Filter Inductor Saturation Effects on the Output Current Quality of a Grid-Connected Three-Phase Inverter. Defended in 2026.',
+    training: ['Magatrika Proteus Training (circuit simulation)', 'Department of Electrical and Information Engineering, UGM', 'Mar – Jun 2024'],
     recognition: 'Recognition',
     items: [
       ['Registered copyright, computer program', 'FMU-Based Current Control System for a Three-Phase Inverter. Co-creator, record 001478933, held by Universitas Gadjah Mada.', '2026'],
