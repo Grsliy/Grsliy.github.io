@@ -268,6 +268,30 @@ export default {
         links: [['Earlier version on GitHub', 'https://github.com/Grsliy/Tapping-system-for-laboratory']]
       },
       {
+        id: 'hipovest', category: 'Embedded', image: IMG + 'hipovest-jacket-card.webp', status: 'prototype', year: '2025', kind: 'Capstone team project, five students',
+        title: 'HipoVest: Hypothermia Warning Jacket',
+        formal: 'Wearable that detects early hypothermia in mountain hikers and reports to the base camp over LoRa, capstone design B-03',
+        summary: 'Hikers caught in the cold can lose body heat before they notice it. This jacket measures body temperature, warms the wearer, and sends the hiker’s condition and location to the rescue post.',
+        result: 'On the prototype, a body reading of 33.1 °C showed as mild hypothermia on the jacket display, and the emergency button sent an SOS to the receiver.',
+        skills: ['STM32 (C)', 'LoRa', 'GPS'],
+        points: [
+          'An STM32 reads an LM35 at the armpit, a NEO-6M GPS module, and an emergency button, and shows the status on a 16×2 I2C LCD.',
+          'Body temperature, hypothermia level, and position go over LoRa (E32-900T) to a receiver at the base camp, which feeds a web dashboard.',
+          'Teammates designed the fuzzy-logic level classification and the fuzzy-PID control of the heating pads, and built the dashboard.',
+          'Runs from a 5000 mAh power bank for 3 to 6 hours, depending on how hard the pads heat. Shown at the capstone exhibition at GIK UGM in November 2025.'
+        ],
+        specs: [['My role', 'Electronics, STM32 firmware, LoRa and GPS link'], ['MCU', 'STM32'], ['Sensors', 'LM35, NEO-6M GPS'], ['Radio', 'LoRa E32-900T'], ['Power', '5000 mAh power bank']],
+        figures: [
+          [IMG + 'hipovest-jacket.webp', 'The jacket, with the 16×2 LCD on the chest.'],
+          [IMG + 'hipovest-enclosure.webp', 'Control box in the jacket pocket, with the LoRa antenna, power switch, and emergency button.'],
+          [IMG + 'hipovest-level.webp', 'Jacket display: body 33.1 °C, heating pad 40.9 °C, level “Ringan” (mild).'],
+          [IMG + 'hipovest-sos.webp', 'Display after the emergency button is pressed: “Emergency ON! SOS terkirim” (SOS sent).'],
+          [IMG + 'hipovest-diagram.webp', 'System overview from the team guidebook: jacket, LoRa receiver, and web monitoring.']
+        ],
+        links: []
+      },
+      {
+        id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project, team lead',
         id: 'sebatt', category: 'FPGA', image: IMG + 'cover-sebatt.svg', status: 'prototype', year: '2026', kind: 'Hackathon team project, team lead',
         title: 'SeBatt: Tamper Detection for EV Batteries',
         formal: 'Secure battery identity chip, Hackathon Deeptech 2026, IoT track',
