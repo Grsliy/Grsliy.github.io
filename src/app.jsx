@@ -378,7 +378,7 @@ function About() {
   return <section id="about" className="about section-wrap" ref={ref}>
     <Reveal className="about-lead"><div><span className="eyebrow">{T.about.eyebrow}</span><h2 className="display">{T.about.title[0]}<br/>{T.about.title[1]}<span className="accent">{T.about.title[2]}</span></h2></div><p>{T.about.text}</p></Reveal>
     <div className="studio-grid">
-      <Reveal className="education-panel"><h3 className="panel-heading">{T.about.panelHeading}</h3><p className="eyebrow accent">{T.about.eduLabel}</p><div className="education-row"><strong>{data.education.school}</strong><span>{data.education.years}</span><p>{data.education.degree}</p><p>{data.education.thesis}</p></div><p className="eyebrow accent skills-heading">{T.about.toolkitLabel}</p><div className="skill-tags">{data.skills.groups.flatMap(([, items]) => items).map(s => <span key={s}>{s}</span>)}</div></Reveal>
+      <Reveal className="education-panel"><h3 className="panel-heading">{T.about.panelHeading}</h3><p className="eyebrow accent">{T.about.eduLabel}</p><div className="education-row"><strong>{data.education.school}</strong><span>{data.education.years}</span><p>{data.education.degree}</p><p>{data.education.thesis}</p><p>Training: {data.education.training.join(', ')}.</p></div><p className="eyebrow accent skills-heading">{T.about.toolkitLabel}</p><div className="skill-tags">{data.skills.groups.flatMap(([, items]) => items).map(s => <span key={s}>{s}</span>)}</div></Reveal>
       <div className="process-panel"><Reveal><h3 className="panel-heading">{T.about.processHeading}</h3></Reveal><div className="process-list"><div className="process-track"><motion.div style={{ scaleY: enabled ? scrollYProgress : 1 }}/></div>{processSteps.map(([num, title, text], i) => <Reveal key={num} className="process-row" delay={i * 0.035}><span className="process-num display">{num}</span><span className="process-node"/><div><h4>{title}</h4><p>{text}</p></div></Reveal>)}</div></div>
       <Reveal className="quote-panel"><span className="quote-mark display">“</span><blockquote>{T.about.quote.lines[0]} <br/>{T.about.quote.lines[1]} <br/><em>{T.about.quote.em[0]} <br/>{T.about.quote.em[1]}</em></blockquote><span className="handwriting">{T.about.quote.sign}</span><div className="quote-bottom">{T.about.quote.bottom[0]}<br/>{T.about.quote.bottom[1]}<span className="quote-symbol" aria-hidden="true">✳</span></div></Reveal>
     </div>
@@ -454,6 +454,7 @@ function PrintCV() {
     <h2>Summary</h2><p>{data.pdf.summary}</p>
     <h2>{E.title}</h2>
     <div className="cv-item"><div className="cv-row"><h3>{E.degree}</h3><span>{E.years}</span></div><p className="cv-place">{E.school}</p><p>{E.thesis}</p></div>
+    <div className="cv-item"><div className="cv-row"><h3>{E.training[0]}</h3><span>{E.training[2]}</span></div><p className="cv-place">{E.training[1]}</p></div>
     <h2>{data.experience.title}</h2>
     {data.experience.roles.filter(r => !r.committee).map(r => <div className="cv-item" key={r.title}><div className="cv-row"><h3>{r.title}</h3><span>{r.when}</span></div><p className="cv-place">{r.place}</p><ul>{r.points.map(p => <li key={p}>{p}</li>)}</ul></div>)}
     <h2>{data.experience.committees}</h2>
