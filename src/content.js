@@ -407,7 +407,7 @@ export default {
     rail: { all: 'SHOW ALL', slide: 'SLIDE VIEW' },
 
     work: {
-      eyebrow: '01 / SELECTED WORK',
+      eyebrow: 'SELECTED WORK',
       title: 'PROJECTS',
       all: 'All', search: 'Search', placeholder: 'Keyword…', reset: 'Reset search',
       types: { set: 'IMAGE SET', diagram: 'DIAGRAM', image: 'PHOTO' }
@@ -432,10 +432,10 @@ export default {
       ]
     },
 
-    publications: { eyebrow: '02 / PUBLICATIONS', title: 'PUBLICATIONS & WRITING', view: 'View the project' },
+    publications: { eyebrow: 'GUIDEBOOKS, BOOKS & THESIS', title: 'PUBLICATIONS & WRITING', view: 'View the project' },
 
     about: {
-      eyebrow: '03 / ABOUT',
+      eyebrow: 'ABOUT',
       title: ['FROM SIMULATION', 'TO THE ', 'TEST BENCH.'],
       text: 'I studied Electrical Engineering at Universitas Gadjah Mada, where I defended my thesis in 2026, and I am an assistant at its Power Electronics Laboratory. Most of my work is on inverters, which turn direct current into the alternating current used by the grid.',
       panelHeading: 'EDUCATION & SKILLS',
@@ -453,7 +453,7 @@ export default {
     },
 
     journey: {
-      eyebrow: '04 / EXPERIENCE',
+      eyebrow: 'EXPERIENCE',
       title: 'WORK, LAB & TEAMS',
       resume: 'DOWNLOAD CV',
       milestonesEyebrow: 'A FEW MILESTONES',
@@ -462,7 +462,7 @@ export default {
     },
 
     contact: {
-      eyebrow: '05 / CONTACT',
+      eyebrow: 'CONTACT',
       title: ['LET’S WORK', 'TOGETHER'],
       text: 'I am open to roles in FPGA and embedded systems, power electronics, and energy.',
       ctaEmail: 'SEND AN EMAIL', ctaLinkedin: 'MESSAGE ME ON LINKEDIN', copy: 'COPY EMAIL ADDRESS', copied: 'COPIED TO CLIPBOARD',
