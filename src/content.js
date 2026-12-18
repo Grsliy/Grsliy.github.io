@@ -63,6 +63,12 @@ export default {
         when: 'October 2026',
         points: ['Led the team. Our proposal was selected for the onsite round, where we built a chip design that detects tampered battery records.']
       },
+      {
+        title: 'Intern (Kerja Praktik)',
+        place: 'PT Mandau Cipta Tenaga Nusantara (MCTN), PLN Group',
+        when: 'Jan – Feb 2025',
+        points: ['Analyzed the power system in ETAP, mainly with load flow studies.']
+      },
       // Student committees. committee: true keeps them out of the work and lab count in the hero.
       // short is their one line in the PDF.
       // A committee joined in more than one year is one entry, newest role first.
@@ -349,7 +355,7 @@ export default {
   skills: {
     title: 'Skills',
     groups: [
-      ['Simulation and modeling', ['PLECS', 'LTspice', 'MATLAB/Simulink', 'OpenModelica', 'FMI/FMU co-simulation']],
+      ['Simulation and modeling', ['PLECS', 'LTspice', 'MATLAB/Simulink', 'OpenModelica', 'FMI/FMU co-simulation', 'ETAP']],
       ['Embedded and FPGA', ['Verilog', 'AMD Vivado', 'STM32', 'ESP32', 'cocotb']],
       ['Hardware and testing', ['KiCad PCB design', 'PLECS RT Box', 'Hardware-in-the-loop (HIL)']],
       ['Programming and documentation', ['Python', 'Git and GitHub', 'LaTeX']]
