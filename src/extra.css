@@ -118,15 +118,15 @@
 /* The template sets much of its small text at 6 to 10 px. These rules raise it. */
 .site :is(.hero-bottom, .reel-button, .reel-button .muted, .hero-scroll, .edition,
   .motion-toggle span, .search-box span, .project-type, .project-category, .eyebrow, .award-total-label,
-  .recognition-list-head span, .award-index, .education-row > span, .skill-tags span,
-  .quote-bottom, .experience-date, .award-list button > span:first-child, .award-list small, .contact-cta, .contact-links small,
+  .recognition-list-head span, .award-index, .education-row > span,
+  .quote-bottom, .experience-date, .award-list button > span:first-child, .contact-cta, .contact-links small,
   .reel-screen-top, .reel-screen-top span, .reel-caption, .footer > span, .shot-controls > span) { font-size: 11px; }
 .site .hero :is(.availability, .hero-location, .hero-stats p, .hero-stats a) { font-size: 11px; }
 .site .project-caption { padding: 12px 0; }
 .site .project-caption h3 { white-space: normal; overflow: visible; line-height: 1.35; }
 
 @media (max-width: 600px) {
-  .site .hero-top { font-size: 10px; gap: 16px; }
+  .site .hero-top { gap: 16px; }
   .site .hero :is(.availability, .hero-location, .hero-stats p) { font-size: 10px; }
   .site .hero .hero-award-stat a { font-size: 9px; letter-spacing: -.01em; }
   .site .hero .hero-award-stat svg, .site .hero .hero-stats > a span { display: none; }
@@ -228,3 +228,11 @@ html[data-motion="off"] .rail .project-open, html[data-motion="off"] .rail .publ
 .activity-place { display: block; font-size: 11px; color: var(--muted); margin: 2px 0 4px; }
 .site .activity-list p { margin: 0; padding: 0; max-width: none; }
 @media (max-width: 600px) { .activity-head { flex-direction: column; gap: 2px; } }
+
+/* Sentence text stays at 12 px or more. Uppercase labels above keep 11 px. */
+.site .hero-top { font-size: 12px; }
+@media (max-width: 600px) { .site .hero-top { font-size: 11px; } }
+@media (max-width: 370px) { .site .hero-top { font-size: 10px; } }
+.site :is(.skill-tags span, .award-list small, .activity-place, .activity-head > span) { font-size: 12px; }
+.site .experience-place { font-size: 13px; }
+@media (max-width: 600px) { .site .experience-place { font-size: 12px; } }
