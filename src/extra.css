@@ -214,3 +214,17 @@ html[data-motion="off"] .rail .project-open, html[data-motion="off"] .rail .publ
 /* Pressing a control answers at once, before anything it starts has finished. */
 :is(.outline-button, .icon-button, .text-link, .filters button, .copy-email, .motion-toggle, .exploded-actions button):active { transform: scale(.96); }
 .icon-button, .outline-button, .filters button { transition: background .2s, border-color .25s, color .2s, transform .12s; }
+
+/* Student activities: several short entries inside one experience row */
+.activity-list { display: grid; gap: 16px; list-style: none; margin: 0 0 0 163px; padding: 0 0 24px; max-width: 560px; }
+@media (max-width: 1100px) { .activity-list { margin-left: 126px; } }
+@media (max-width: 800px) { .activity-list { margin-left: 0; } }
+@media (max-width: 600px) { .activity-list { margin-left: 96px; padding-bottom: 20px; } }
+@media (max-width: 370px) { .activity-list { margin-left: 0; } }
+.site .activity-list li { padding-left: 14px; border-left: 2px solid #5d202a; list-style: none; }
+.activity-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.activity-head strong { font-weight: 600; color: var(--ink); font-size: 14px; }
+.activity-head span { flex-shrink: 0; font-size: 11px; color: var(--muted); }
+.activity-place { display: block; font-size: 11px; color: var(--muted); margin: 2px 0 4px; }
+.site .activity-list p { margin: 0; padding: 0; max-width: none; }
+@media (max-width: 600px) { .activity-head { flex-direction: column; gap: 2px; } }

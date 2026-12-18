@@ -177,7 +177,7 @@ function Hero({ onProject }) {
     </motion.div>
     <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
       <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>{H.manifesto[0]}<br />{H.manifesto[1]}</p></div>
-      <div className="hero-stats"><div><span className="display">{archive.length}</span><p>{H.stats.projects[0]}<br/>{H.stats.projects[1]}</p></div><div><span className="display">{experiences.length}</span><p>{H.stats.roles[0]}<br/>{H.stats.roles[1]}</p></div><div className="hero-award-stat"><span className="display">{guidebooks.length}</span><a href="#publications">{H.stats.guidebooks}<ArrowUpRight size={12}/></a></div><CvLink aria-label={H.cv}><Download size={16}/><span>{H.cv}</span></CvLink></div>
+      <div className="hero-stats"><div><span className="display">{archive.length}</span><p>{H.stats.projects[0]}<br/>{H.stats.projects[1]}</p></div><div><span className="display">{experiences.filter(r => !r.committee).length}</span><p>{H.stats.roles[0]}<br/>{H.stats.roles[1]}</p></div><div className="hero-award-stat"><span className="display">{guidebooks.length}</span><a href="#publications">{H.stats.guidebooks}<ArrowUpRight size={12}/></a></div><CvLink aria-label={H.cv}><Download size={16}/><span>{H.cv}</span></CvLink></div>
     </motion.div>
     <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(byId('thesis'))}><span className="play-circle"><ArrowUpRight size={12} /></span>{H.reel[0]}<span className="muted">{H.reel[1]}</span></button><span className="hero-scroll">{H.scroll} <ArrowDown size={13}/></span><span className="edition">{H.edition}</span></div>
   </section>;
@@ -385,11 +385,14 @@ function About() {
   </section>;
 }
 
+// Student committees share one row that opens into a short list, so they do not lengthen the page.
+const committees = experiences.filter(r => r.committee);
+const rows = [...experiences.filter(r => !r.committee), ...(committees.length ? [{ ...data.experience.group, list: committees }] : [])];
 function Journey({ onProject }) {
   const [open, setOpen] = useState(0);
   return <section id="experience" className="journey section-wrap">
     <Reveal className="section-heading"><div><span className="eyebrow">{T.journey.eyebrow}</span><h2><MaskText>{T.journey.title}<span className="accent">.</span></MaskText></h2></div><CvLink className="text-link">{T.journey.resume}<Download size={16}/></CvLink></Reveal>
-    <div className="journey-grid"><div className="experience-list">{experiences.map((job, i) => <Reveal className={`experience-row ${open === i ? 'is-open' : ''}`} key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="experience-date">{job.when}</span><span><h3>{job.title}</h3><span className="experience-place">{job.place}</span></span>{open === i ? <Minus size={18}/> : <Plus size={18}/>}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}><p>{job.points.join(' ')}</p></motion.div>}</AnimatePresence></Reveal>)}</div>
+    <div className="journey-grid"><div className="experience-list">{rows.map((job, i) => <Reveal className={`experience-row ${open === i ? 'is-open' : ''}`} key={job.title}><button aria-expanded={open === i} aria-controls={`job-${i}`} onClick={() => setOpen(open === i ? null : i)}><span className="experience-date">{job.when}</span><span><h3>{job.title}</h3><span className="experience-place">{job.place}</span></span>{open === i ? <Minus size={18}/> : <Plus size={18}/>}</button><AnimatePresence initial={false}>{open === i && <motion.div id={`job-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }}>{job.list ? <ul className="activity-list">{job.list.map(r => <li key={r.title}><span className="activity-head"><strong>{r.title}</strong><span>{r.when}</span></span><span className="activity-place">{r.place}</span><p>{r.points.join(' ')}</p></li>)}</ul> : <p>{job.points.join(' ')}</p>}</motion.div>}</AnimatePresence></Reveal>)}</div>
     <Reveal className="awards-panel"><p className="eyebrow">{T.journey.milestonesEyebrow}</p><h3 className="display">{T.journey.milestonesTitle[0]}<br/><span className="accent">{T.journey.milestonesTitle[1]}</span></h3><div className="award-list">{T.journey.milestones.map(([title, year, id], i) => <button key={title} onClick={() => onProject(byId(id))}><span>{String(i + 1).padStart(2, '0')}</span><span>{title}<small>{year}</small></span><ArrowUpRight size={19}/></button>)}</div></Reveal></div>
   </section>;
 }
@@ -452,7 +455,9 @@ function PrintCV() {
     <h2>{E.title}</h2>
     <div className="cv-item"><div className="cv-row"><h3>{E.degree}</h3><span>{E.years}</span></div><p className="cv-place">{E.school}</p><p>{E.thesis}</p></div>
     <h2>{data.experience.title}</h2>
-    {data.experience.roles.map(r => <div className="cv-item" key={r.title}><div className="cv-row"><h3>{r.title}</h3><span>{r.when}</span></div><p className="cv-place">{r.place}</p><ul>{r.points.map(p => <li key={p}>{p}</li>)}</ul></div>)}
+    {data.experience.roles.filter(r => !r.committee).map(r => <div className="cv-item" key={r.title}><div className="cv-row"><h3>{r.title}</h3><span>{r.when}</span></div><p className="cv-place">{r.place}</p><ul>{r.points.map(p => <li key={p}>{p}</li>)}</ul></div>)}
+    <h2>{data.experience.committees}</h2>
+    <p>{data.experience.roles.filter(r => r.committee).map(r => r.short).join('. ')}.</p>
     <h2>{P.title}</h2>
     {picked.map(p => <div className="cv-item" key={p.id}><div className="cv-row"><h3>{p.title}</h3><span>{P.status[p.status]}, {p.year}</span></div><p className="cv-place">{p.kind} | {p.skills.join(', ')}</p><p>{p.summary} {p.result}</p></div>)}
     <h2>{data.publications.title}</h2>
