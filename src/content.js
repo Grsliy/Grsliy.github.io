@@ -48,7 +48,7 @@ export default {
         when: '2026',
         points: [
           'Worked on inverter models in a standard format, so one model can be reused in several simulation programs.',
-          'Co-created a registered copyright for an inverter current control program, held by the university.'
+          'Co-created two registered copyrights, for the inverter current control and voltage control programs, held by the university.'
         ]
       },
       {
@@ -216,15 +216,15 @@ export default {
         title: 'Reusable Inverter Models Across Simulation Software',
         formal: 'Functional Mock-up Unit (FMU) models of a three-phase inverter',
         summary: 'Inverter models in a standard format, so a model made in one simulation program can run in another.',
-        result: 'Seven FMUs from three inverter models were tested in PLECS and MATLAB/Simulink. Registered copyright in 2026.',
+        result: 'Seven FMUs from three inverter models were tested in PLECS and MATLAB/Simulink. Two copyrights registered in 2026.',
         skills: ['PLECS', 'OpenModelica', 'MATLAB/Simulink'],
         points: [
           'Three inverter models: an open-loop SPWM inverter, a grid-following inverter with PLL and a dq current loop, and a grid-forming inverter with a voltage loop around the current loop.',
           'The control is exported without the power circuit, so the same control FMU can drive an inverter built in another program.',
           'Models are exported from PLECS and OpenModelica under the FMI standard, then imported and tested in other tools.',
-          'Registered copyright, computer program: “FMU-Based Current Control System for a Three-Phase Inverter”, record 001478933 (2026), co-created, held by Universitas Gadjah Mada.'
+          'Registered copyrights, computer programs: “FMU-Based Current Control System for a Three-Phase Inverter”, record 001478933, and “FMU-Based Voltage Control System for a Three-Phase Inverter”, record 001571895 (2026), co-created, held by Universitas Gadjah Mada.'
         ],
-        specs: [['My role', 'Research contributor'], ['Standard', 'FMI'], ['Tools', 'PLECS, OpenModelica, Simulink'], ['Copyright', '001478933']],
+        specs: [['My role', 'Research contributor'], ['Standard', 'FMI'], ['Tools', 'PLECS, OpenModelica, Simulink'], ['Copyright', '001478933, 001571895']],
         figures: [
           [IMG + 'fmu-gfl-circuit.webp', 'Grid-following control FMU from OpenModelica, connected to an inverter and grid built in PLECS.'],
           [IMG + 'fmu-gfl-result.webp', 'Grid voltage (top) and inverter current (bottom) in PLECS. The current reaches its 10 A reference within the first cycle.'],
@@ -363,10 +363,10 @@ export default {
         title: 'FMU-Based Current Control System for a Three-Phase Inverter',
         text: 'Co-author. Steps from an OpenModelica model to an FMU that runs in other simulation software. Copyright record 001478933. In Indonesian.',
         pdf: 'Guidebook in Indonesian, co-author. Registered copyright, record 001478933.' },
-      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'process', year: '2026', image: IMG + 'book-voltage.webp', project: 'fmu',
+      { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'registered', year: '2026', image: IMG + 'book-voltage.webp', project: 'fmu',
         title: 'FMU-Based Voltage Control System for a Three-Phase Inverter',
-        text: 'Co-author. The second guide, for an inverter that sets its own voltage. In Indonesian.',
-        pdf: 'Guidebook in Indonesian, co-author. Copyright registration in process.' },
+        text: 'Co-author. The second guide, for an inverter that sets its own voltage. Copyright record 001571895. In Indonesian.',
+        pdf: 'Guidebook in Indonesian, co-author. Registered copyright, record 001571895.' },
       { group: 'copyright', kind: 'Guidebook', status: 'Manuscript complete', copyright: 'process', year: '2026', image: IMG + 'book-cordic.webp', project: 'cordic',
         title: 'Implementation of CORDIC and the Clarke-Park Transformation on FPGA with Verilog',
         text: 'Co-author. Computing sine, cosine, and coordinate transforms for inverter control, tested on a Cmod S7-25 board. In Indonesian.',
@@ -400,6 +400,7 @@ export default {
     recognition: 'Recognition',
     items: [
       ['Registered copyright, computer program', 'FMU-Based Current Control System for a Three-Phase Inverter. Co-creator, record 001478933, held by Universitas Gadjah Mada.', '2026'],
+      ['Registered copyright, computer program', 'FMU-Based Voltage Control System for a Three-Phase Inverter. Co-creator, record 001571895, held by Universitas Gadjah Mada.', '2026'],
       ['Selected for the onsite round, Hackathon Deeptech 2026', 'Team NaS, ICDeC ITB Innovation Park.', '2026']
     ]
   },
@@ -486,7 +487,7 @@ export default {
       resume: 'DOWNLOAD CV',
       milestonesEyebrow: 'A FEW MILESTONES',
       milestonesTitle: ['FROM THE LAB.', 'TO THE BENCH.'],
-      milestones: [['Thesis defended', 'Filter inductor saturation, 2026', 'thesis'], ['First HIL test bench validated', 'FPGA and STM32, 2026', 'hil-rl'], ['Copyright registered', 'Record 001478933, 2026', 'fmu'], ['Selected for a hackathon onsite round', 'Hackathon Deeptech, 2026', 'sebatt'], ['RFID logbook prototype', 'ESP32-C3, 2026', 'logbook']]
+      milestones: [['Thesis defended', 'Filter inductor saturation, 2026', 'thesis'], ['First HIL test bench validated', 'FPGA and STM32, 2026', 'hil-rl'], ['Two copyrights registered', 'FMU current and voltage control, 2026', 'fmu'], ['Selected for a hackathon onsite round', 'Hackathon Deeptech, 2026', 'sebatt'], ['RFID logbook prototype', 'ESP32-C3, 2026', 'logbook']]
     },
 
     contact: {
