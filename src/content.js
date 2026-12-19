@@ -328,18 +328,26 @@ export default {
         links: []
       },
       {
-        id: 'elday', category: 'Power Electronics', image: IMG + 'cover-spwm.svg', status: 'done', year: '2025', kind: 'Course final project',
-        title: 'Inverter Circuit Simulations',
+        id: 'elday', category: 'Power Electronics', image: IMG + 'elday-scope.webp', status: 'done', year: '2025', kind: 'Course final project',
+        title: 'MOSFET Gate Driver and SPWM Inverters',
         formal: 'Device switching and SPWM inverters',
-        summary: 'Simulations for a power electronics course, from a single transistor switching to a complete three-phase inverter with a filter.',
-        result: '',
+        summary: 'Final project for a power electronics course, from a single MOSFET switching a load to a complete three-phase inverter with a filter.',
+        result: 'In simulation, the totem-pole driver cut the turn-off delay at a 10 Ω gate resistor from 208 ns to 155 ns, and the bench measurements on the perfboard circuit followed the same trend.',
         skills: ['LTspice', 'PLECS'],
         points: [
-          'MOSFET switching with a totem-pole gate driver in LTspice.',
-          'Single-phase and three-phase SPWM inverters in PLECS, with FFT analysis and a second-order LC filter design.'
+          'Low-side MOSFET switching (IRFZ44N) with and without a BD139/BD140 totem-pole gate driver, simulated in LTspice at gate resistors of 10 Ω and 100 Ω.',
+          'Built the same circuit on perfboard and measured gate-source and drain-source voltage on the oscilloscope.',
+          'Half-bridge, full-bridge, and three-phase SPWM inverters in PLECS, compared in the time domain and by FFT across modulation indices.',
+          'Second-order LC output filter of 5 mH and 20 µF, with a 500 Hz cutoff against a 10 kHz carrier.'
         ],
-        specs: [['My role', 'Built the simulations'], ['Tools', 'LTspice, PLECS']],
-        figures: [],
+        specs: [['My role', 'Individual project: simulations, circuit build, and measurements'], ['Tools', 'LTspice, PLECS'], ['MOSFET', 'IRFZ44N'], ['Carrier', '10 kHz'], ['Filter', 'LC, 5 mH and 20 µF']],
+        figures: [
+          [IMG + 'elday-scope.webp', 'Gate-source (yellow) and drain-source (blue) voltage on the oscilloscope, totem-pole driver with a 100 Ω gate resistor.'],
+          [IMG + 'elday-board.webp', 'The low-side switch and totem-pole driver on perfboard.'],
+          [IMG + 'elday-switching-chart.webp', 'Simulated switching time and energy against gate resistance, low-side and totem-pole.'],
+          [IMG + 'elday-three-phase.webp', 'Line-to-neutral output of the three-phase SPWM inverter in PLECS.'],
+          [IMG + 'elday-lc-filter.webp', 'Half-bridge output after the LC filter.']
+        ],
         links: [['Repository', 'https://github.com/Grsliy/ELDAY_PowerElectronics_FinalProject_2025']]
       }
     ]
